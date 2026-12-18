@@ -1,0 +1,3352 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dakkapel Fabriek | 3D Studio Configurator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              navy: '#0B1324',
+              slate: '#162238',
+              orange: '#EA580C',
+              orangeHover: '#C2410C',
+              emerald: '#059669'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: #f8fafc; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .swatch-active { box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #EA580C; }
+
+    /* Studio Cyclorama Backdrop (WIKO / ArchViz Maquette Style) */
+    .studio-cyclorama {
+      background: radial-gradient(circle at 46% 40%, #ffffff 0%, #f1f5f9 48%, #dce4ee 100%);
+    }
+    .studio-cyclorama.evening-mode {
+      background: radial-gradient(circle at 46% 40%, #1e293b 0%, #0f172a 58%, #020617 100%);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      border: 1px solid #94a3b8;
+    }
+    input[type="range"]::-moz-range-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      border: 1px solid #94a3b8;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #EA580C;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 1px 5px rgba(15, 23, 42, 0.4);
+      margin-top: -6px;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #EA580C;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 1px 5px rgba(15, 23, 42, 0.4);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover,
+    input[type="range"]::-moz-range-thumb:hover {
+      transform: scale(1.2);
+      background: #C2410C;
+    }
+
+    /* Official Main Site DAKKAPEL FABRIEK Logo Styling */
+    .dfl-header-logo {
+      display: block;
+      height: 28px;
+      width: auto;
+    }
+    @media (min-width: 1024px) {
+      .dfl-header-logo {
+        height: 36px;
+      }
+    }
+    .dfl-header-logo path {
+      fill: #ffffff;
+      fill-rule: evenodd;
+    }
+    .dfl-header-logo .dfl-b {
+      fill: #EA580C;
+    }
+    .dfl-header-logo .dfl-p {
+      fill: #8fd0f0;
+    }
+    .dfl-header-logo .dfl-c {
+      fill: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 antialiased selection:bg-brand-orange selection:text-white h-dvh overflow-hidden flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- COMPACT BRAND HEADER WITH OFFICIAL MAIN SITE LOGO                     -->
+  <!-- ===================================================================== -->
+  <header class="h-11 lg:h-14 bg-brand-navy border-b border-slate-800 px-3.5 lg:px-6 flex items-center justify-between shrink-0 z-30 text-white">
+    <div class="flex items-center gap-3 lg:gap-4">
+      <a href="https://dakkapel-fabriek.nl/" target="_blank" rel="noopener" class="dfl-logo-link flex items-center gap-2 group" aria-label="Dakkapel Fabriek – Dromen. Doen. Beleven.">
+        <svg xmlns="http://www.w3.org/2000/svg" class="dfl-header-logo h-7 lg:h-9 w-auto max-w-[210px] sm:max-w-[260px] lg:max-w-[320px] transition-transform duration-200 group-hover:scale-[1.02]" viewBox="-20 14 2569 338" role="img" aria-label="Dakkapel Fabriek">
+          <path class="dfl-r dfl-r0" d="M206.8 43L406 54.7L619 301.5L436.5 321.6Z"></path>
+          <path class="dfl-r dfl-r1" d="M198.6 50L219.3 74.2L186.2 110.8L253.3 114.4L418.9 315.5L346.5 323.3L164.1 101L26.2 251.5L13.3 251.5Z"></path>
+          <path class="dfl-r dfl-r2" d="M161.9 116.3L182.7 140.7L153.5 173.4L212.6 176.4L324.2 312.5L267.2 319L144.5 164.6L37.5 279.8L14.1 279.6Z"></path>
+          <path class="dfl-r dfl-r3" d="M142.8 180.1L159.4 200.6L63.4 307.5L25.2 308.6Z"></path>
+          <path class="dfl-p dfl-p0" d="M181 247.9L185.8 248.2L187.8 250.2L188.1 264.6L187.6 266.3L184.3 268.8L173.7 269.5L166.7 268.9L164.9 266L164.9 252.5L165.3 251.5L168.7 249.2Z"></path>
+          <path class="dfl-p dfl-p1" d="M154.2 250.5L156.9 251.3L158.1 253.6L158.5 266.1L157.7 268.2L155.6 269.8L152.9 270.1L142.2 270.5L140.2 269.8L138.9 266.8L138.9 254.9L139.3 253.8L142.4 251.9Z"></path>
+          <path class="dfl-p dfl-p2" d="M181.9 274.2L186.1 275.1L187.8 277.2L188.1 291.2L187.6 293.1L186.4 294.2L183.8 295.1L169.2 294.8L167 294L165.2 291.6L164.9 278.9L166 276.2L168.6 274.9Z"></path>
+          <path class="dfl-p dfl-p3" d="M145.8 275.2L155.3 275.2L158 277.1L158.5 278.2L158.5 291.5L156.5 293.8L142.5 293.8L140.8 293L139.8 291.7L139.2 290.1L139.5 277.6L141.5 275.8Z"></path>
+          <path class="dfl-a dfl-a0" d="M692.3 75.7L760 75.7L773 77L790.3 82L801.7 88L808.7 93.3L817 102L825 114.7L829.7 128.3L831.3 140.7L831 157L828 171L824 180.7L815.7 192.7L806.7 201L797.7 206.7L784.7 212L772 215L753.3 216.7L692 216.3L691.7 76.3ZM727.7 101.7L727 102L727 190.3L752.7 190.7L760.3 190L769.3 187.7L777 184L785.3 176.7L789 171.7L793 163L795 154.3L795.3 142.3L794.7 135.7L792.7 128L788.7 119.7L786 116L778.3 109L773 106L764.7 103L755.7 101.7Z"></path>
+          <path class="dfl-a dfl-a1" d="M877.3 75.7L917.7 75.7L918.3 76.3L977 208.7L979.7 216.3L942.7 216.3L932 191L930.3 188.7L868.3 188.7L857.3 216.3L821.7 216.7L820.7 216L863 109.7L866 103.7L867 99.7ZM897.7 110.7L877.7 163.7L920 164L920 162L902 120L899 111.3Z"></path>
+          <path class="dfl-a dfl-a2" d="M986.7 75.7L1021 76L1021.3 137.7L1024 135.3L1065.3 76L1103.7 76L1101 81L1061 138L1059 141L1059 142.7L1117 211.7L1120 215.3L1119.7 216.3L1076.7 216.3L1022 151.7L1021 152L1021 216L1019.3 216.7L987.7 216.7L986 216L986 76.3Z"></path>
+          <path class="dfl-a dfl-a3" d="M1124.7 75.7L1159 76L1159.3 137.7L1162 135.3L1203.3 76L1241.7 76L1241.7 77L1233.7 88.7L1199 138L1197 141L1197 142.7L1250.3 206.3L1252 204.7L1303 76.7L1304 75.7L1344.3 75.7L1399 198L1406.3 216L1405.3 216.7L1369.3 216.3L1358 189.3L1357 188.7L1295.3 188.7L1293 192.3L1284 216.3L1215.7 216.7L1209 210L1162.3 154L1159.3 151.7L1159 216L1157.3 216.7L1124.3 216.3L1124 76.3ZM1324.7 110.3L1323 113L1304.3 163.7L1346.7 164L1346 160.3Z"></path>
+          <path class="dfl-a dfl-a4" d="M1414.7 75.7L1481 75.7L1494.7 78L1505 83L1513.3 90.3L1519 98.3L1523 109.7L1523.3 122L1521 132.7L1515 143.3L1508.7 150L1504.7 153L1496.7 157L1485.7 159.7L1449.3 160.3L1449 216.3L1415.7 216.7L1414.3 216L1414 76.7ZM1450 101.7L1449.3 102L1449.7 134L1473 133.7L1478.7 132L1484.3 128L1487 122.7L1487.3 115L1486.3 110.7L1482.7 105.7L1478 103.3L1472.3 102Z"></path>
+          <path class="dfl-a dfl-a5" d="M1538.7 75.7L1640.3 76L1640.3 101L1639.7 101.7L1573.3 102L1573.7 131L1636.7 131L1637.3 132L1637.3 156L1636.7 157L1573.7 157L1573.3 190L1574.3 190.7L1641.3 190.7L1642 191.7L1641.3 216.3L1538.3 216.3L1538 76.3Z"></path>
+          <path class="dfl-a dfl-a6" d="M1658.7 75.7L1692.7 75.7L1693.3 76.3L1693.3 190L1694.3 190.7L1765 190.7L1765 216.3L1658.3 216.3L1658 76.7Z"></path>
+          <path class="dfl-b dfl-b0" d="M1817 75.7L1890.7 75.7L1891.3 76.3L1891 93.7L1837.3 93.7L1836.7 94.3L1836.7 132.3L1837.3 133L1891 133L1891.3 150.3L1890.7 151L1836.7 151.3L1836.7 215.7L1835.3 216.7L1817.7 216.7L1816.3 216L1816.3 76Z"></path>
+          <path class="dfl-b dfl-b1" d="M1937.3 75L1951.3 75L1952 75.7L2011 208L2014 215L2013.7 216.3L1995.7 216.7L1993 215.3L1976 176.3L1974 174.7L1915 175L1898 216L1896.3 216.7L1877.3 216.3L1885 196.7ZM1944.3 107L1943.3 107.7L1941 113L1923.7 156.3L1966 156.7L1966.3 155.3L1965 152Z"></path>
+          <path class="dfl-b dfl-b2" d="M2020.3 75.7L2063 75.7L2074.3 77L2081.3 79L2089 83L2096.7 90L2100 95L2103 102.7L2104 109.7L2104 115L2102 124L2099 129.7L2094.7 134.7L2091 137.7L2083.7 141.7L2093.3 145L2100.7 149L2109.7 157.7L2113 163.3L2115 169L2116 174.7L2116 181.7L2114 190.7L2110 198.3L2104.7 204.3L2095 211L2087.7 214L2074.7 216.3L2020 216.3L2019.7 76.3ZM2040.7 93.7L2040 94L2040.3 136L2057.7 136L2065.3 135L2073.3 132L2079 127L2082.3 120L2083 110.7L2080.7 103.3L2076.7 98.7L2072.3 96L2065 94ZM2040.7 154L2040 154.3L2040.3 198.3L2063.3 198.7L2079.3 197L2086.3 193.7L2091 189L2095 179.7L2095 172.7L2091.7 164.7L2087.3 160L2079.7 156L2070.7 154.3Z"></path>
+          <path class="dfl-b dfl-b3" d="M2126.3 75.7L2166.7 75.7L2176.7 77L2183.3 79L2190 82.3L2195.7 86.3L2200.3 91.3L2205 99L2207 105.7L2207.7 118.7L2206 127.7L2200 138.7L2193 145L2185 149L2185 150.3L2189 153L2196 160L2204 170.3L2221 198L2233.7 215L2233.7 216.3L2210.3 216.3L2200 201.7L2185.7 177.7L2178 168L2166.7 158L2162 156L2154 155L2147.3 155L2146 156L2146 216L2144.3 216.7L2127 216.7L2126 216ZM2146.7 93L2146 93.7L2146.3 137L2164.3 137L2171 136L2176.3 134L2180 131.3L2184 126.3L2186.7 118.3L2186 108L2182 100.7L2176.7 96.3L2170.3 94L2162.7 93Z"></path>
+          <path class="dfl-b dfl-b4" d="M2240.3 75.7L2259.3 75.7L2260 76.3L2260 216L2258.3 216.7L2241.7 216.7L2239.7 215.3L2239.7 77Z"></path>
+          <path class="dfl-b dfl-b5" d="M2281.3 75.7L2360.7 76L2360.3 93.7L2301.7 93.7L2301 94.3L2301.3 136.3L2357.3 136.3L2358.7 137L2358.3 154.7L2301.7 154.7L2301 155.3L2301 197.3L2302.7 198.3L2361.3 198L2362.7 198.7L2362.3 216L2281 216Z"></path>
+          <path class="dfl-b dfl-b6" d="M2374.3 75.7L2393.3 75.7L2394 76.3L2394 139L2395 139L2397 137L2452.3 76L2477.7 76L2477 77.7L2467 88.7L2419.3 140L2418 141.7L2418 143L2492.3 215L2492.3 216.3L2466.3 216.7L2465 216L2395 148L2394 148L2394 216L2392.3 216.7L2375.7 216.7L2373.7 215.7L2373.7 76.3Z"></path>
+          <path class="dfl-c dfl-c0-0" d="M692.9 241.9L718.1 241.9L724.1 243.1L730.4 245.8L737.3 251.8L742.1 261.1L742.9 273.4L739.7 282.7L732.5 291.1L725.6 294.7L719.6 296.2L692.9 296.2ZM701.3 249.1L700.4 249.4L700.4 289L718.1 289L726.5 285.9L732.1 279.9L734.5 273.4L734.9 266.2L732.5 258.7L728.5 253.9L722.5 250.3L718.4 249.1Z"></path>
+          <path class="dfl-c dfl-c0-1" d="M769.9 241.9L787.6 241.9L794.4 244.3L799.6 249.1L801.1 254.2L800.8 261.9L798.7 265.9L793.9 269.5L793.2 271.5L799.6 277.9L807.1 290.7L810.7 294.7L810.4 296.7L802.8 296.7L797.2 289.5L792.4 280.6L787.6 275.5L783.6 273.1L778 273.1L777.1 273.9L777.1 295.9L776.4 296.7L770.4 296.7L769.6 295.9ZM779.2 248.2L777.1 249.9L777.6 265.5L784 265.9L789.6 264.3L792.4 261.1L793.2 258.3L792 252.3L787.6 249.1Z"></path>
+          <path class="dfl-c dfl-c0-2" d="M852.5 241L866.1 241.8L874.9 245.8L882.9 254.2L885.3 259L886.9 265.4L886.9 272.6L885.7 278.2L881.7 285.8L873.7 293L862.9 297L849.3 296.6L839.3 292.2L831.7 284.2L828.1 274.2L828.1 264.2L831.7 254.2L838.1 247L841.7 244.6ZM854.1 248.6L847.7 250.2L840.1 256.2L836.5 263.8L836.5 274.6L840.5 282.6L845.7 287L852.9 289.8L861.7 289.8L868.9 287L874.9 281.4L878.5 273.4L878.5 265L876.1 258.6L871.3 253L863.7 249Z"></path>
+          <path class="dfl-c dfl-c0-3" d="M912.2 241.9L919.8 242.2L936.6 263.5L939.4 261.9L955.4 241.9L962.2 242.2L962.2 296.2L955.8 296.7L954.6 295.5L954.6 255.9L952.6 256.3L939.4 273.9L936.6 275.1L920.6 255.4L919.4 255.9L919.4 295.9L918.2 296.7L911.8 296.2Z"></path>
+          <path class="dfl-c dfl-c0-4" d="M991.7 241.9L1022.2 241.9L1022.6 247L1021.4 249.1L999.8 249.1L998.9 249.9L998.9 264.3L999.8 265.5L1021.4 265.9L1021.4 271.9L1020.5 272.7L999.8 272.7L998.9 273.4L998.9 288.3L999.8 289.5L1022.2 289.5L1022.9 290.2L1022.9 295.5L1022.2 296.7L992.2 296.7L991.4 295.9Z"></path>
+          <path class="dfl-c dfl-c0-5" d="M1049.9 241.9L1056.3 242.2L1090.7 282.7L1092.3 282.7L1092.3 242.2L1099.9 242.2L1099.5 296.2L1093.9 296.7L1092.3 295.9L1057.9 255.9L1056.7 257.1L1056.7 295.9L1055.9 296.7L1050.3 296.7L1049.5 295.9L1049.1 243.9Z"></path>
+          <path class="dfl-c dfl-c0-6" d="M1132 287.8L1136.1 288.2L1138 290.6L1138 294.2L1135.6 297L1131.7 297L1128.9 294.2L1129.3 289.8Z"></path>
+          <path class="dfl-c dfl-c1-0" d="M1428.6 241.9L1453.3 241.9L1459.8 243.1L1467.3 246.7L1472.5 251.5L1475.7 256.3L1478.1 262.6L1478.5 272.2L1478.1 275.8L1475.4 282.7L1468.9 290.2L1458.1 295.9L1450.5 296.7L1429.3 296.7L1428.1 295.9ZM1437 249.1L1436.1 249.4L1436.5 289.5L1453.8 289L1459.3 287.5L1463.4 285.1L1468.2 279.1L1470.6 270.7L1469.7 262.3L1467.3 257.5L1462.5 252.7L1455.3 249.4Z"></path>
+          <path class="dfl-c dfl-c1-1" d="M1525.9 241L1535.5 241L1543 243L1547.8 245.4L1555 252.2L1559.8 262.6L1559.8 275L1556.2 284.2L1551.4 289.8L1547 293L1542.2 295.4L1535.8 297L1522.6 296.6L1512.2 291.8L1504.6 283.4L1501.4 273.4L1502.2 261L1506.2 252.6L1515.1 244.6ZM1531 248.2L1524.7 249L1516.6 253L1512.2 258.2L1509.4 266.6L1509.4 272.2L1513 281.4L1519 287L1526.2 289.8L1535 289.8L1544.6 285.4L1550.2 278.2L1552.3 269.8L1551.4 263L1547.8 256.2L1540.3 250.2Z"></path>
+          <path class="dfl-c dfl-c1-2" d="M1587.1 241.9L1617.5 242.2L1617.1 249.1L1594.7 249.4L1595 265.5L1616.3 265.5L1617.1 266.7L1617.1 271L1615.4 272.7L1595 272.7L1594.7 288.7L1595 289.5L1617.5 289.5L1618.3 289.9L1618.7 294.3L1617.5 296.7L1587.5 296.7L1586.6 295.9Z"></path>
+          <path class="dfl-c dfl-c1-3" d="M1645.2 241.9L1651.2 241.9L1686.4 282.7L1687.6 282.7L1687.6 242.7L1688.4 241.9L1695.2 242.2L1694.8 296.2L1688 296.2L1653.2 255.9L1652 256.3L1652 295.9L1651.2 296.7L1644.8 296.2Z"></path>
+          <path class="dfl-c dfl-c1-4" d="M1727 287.8L1731.8 288.6L1733.8 291.4L1733.4 294.6L1731 297L1726.6 297L1724.2 294.2L1724.2 290.6Z"></path>
+          <path class="dfl-c dfl-c2-0" d="M2069.7 241.9L2090.5 242.2L2096.8 245.1L2100.9 249.9L2102.1 255.9L2101.3 260.7L2100.1 263.1L2094.9 267.9L2099.7 269.5L2104 273.4L2106.1 277L2106.4 283.9L2104.5 289.5L2099.7 293.8L2090.1 296.7L2069.2 296.2L2068.9 243.4ZM2077.6 249.1L2077.6 265L2088.1 264.7L2092.5 261.4L2093.7 254.7L2091.3 250.6L2087.7 249.1ZM2078.1 272.2L2077.3 272.7L2077.6 289.5L2091.7 289L2096.5 286.3L2098.5 281.8L2096.5 275.5L2092.9 273.1L2089.3 272.2Z"></path>
+          <path class="dfl-c dfl-c2-1" d="M2133.7 241.9L2164.2 242.2L2164.2 248.2L2163 249.1L2140.9 249.4L2140.9 264.7L2141.8 265.5L2162.5 265.5L2163.4 266.2L2163.4 271.9L2162.5 272.7L2141.8 272.7L2140.9 273.4L2140.9 288.7L2141.8 289.5L2164.2 289.5L2164.9 290.7L2164.2 296.7L2133.4 296.2Z"></path>
+          <path class="dfl-c dfl-c2-2" d="M2192.7 241.9L2200.3 242.2L2200.7 289L2224.3 289.5L2224.7 295.9L2223.9 296.7L2193.1 296.7L2192.3 295.9Z"></path>
+          <path class="dfl-c dfl-c2-3" d="M2251.4 241.9L2282.3 242.2L2282.3 248.2L2281.1 249.1L2259 249.4L2259 264.7L2259.8 265.5L2280.6 265.5L2281.4 266.2L2281.4 271.9L2280.2 272.7L2259.8 272.7L2259 273.4L2259 288.7L2259.8 289.5L2282.3 289.5L2282.6 296.2L2251.4 296.2Z"></path>
+          <path class="dfl-c dfl-c2-4" d="M2304.8 241.9L2312.4 242.2L2327.6 278.7L2329.2 278.2L2343.6 243.1L2344.8 241.9L2352 242.2L2329.2 296.7L2327.1 296.7L2325.6 293.5L2307.6 251.1L2304.3 243.1Z"></path>
+          <path class="dfl-c dfl-c2-5" d="M2377.1 241.9L2407.5 242.2L2407.8 247.5L2407.1 249.1L2384.7 249.4L2385 265.5L2406.3 265.5L2407.1 266.7L2407.1 271.5L2405.9 272.7L2385 272.7L2384.7 288.7L2385 289.5L2407.8 289.5L2408.7 290.7L2408.3 296.2L2377.8 296.7L2376.6 295.9Z"></path>
+          <path class="dfl-c dfl-c2-6" d="M2435.2 241.9L2442 242.2L2476.4 282.7L2477.6 282.7L2477.6 243.1L2478.4 241.9L2485.2 242.2L2485.2 295.9L2484.4 296.7L2478 296.2L2443.2 255.9L2442 256.3L2442 295.9L2441.2 296.7L2435.6 296.7L2434.8 295.9Z"></path>
+          <path class="dfl-c dfl-c2-7" d="M2517 287.8L2521.8 288.6L2523.8 291.4L2523.4 294.6L2521 297L2516.6 297L2514.2 294.2L2514.2 290.6Z"></path>
+        </svg>
+      </a>
+
+      <!-- Desktop Trust USPs -->
+      <div class="hidden xl:flex items-center gap-5 pl-5 ml-2 border-l border-slate-800 text-xs text-slate-300">
+        <span class="flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+          Montage in <strong class="text-white">1 dag</strong>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+          Inmeten binnen <strong class="text-white">3 dagen</strong>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+          Levertijd <strong class="text-white">6–8 weken</strong>
+        </span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 lg:gap-3">
+      <div class="flex items-center gap-1.5 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-md text-xs">
+        <svg class="w-3.5 h-3.5 text-amber-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        <span class="font-bold text-white tabular-nums">4.9</span>
+        <span class="text-[11px] text-slate-400 hidden md:inline">(340+ reviews)</span>
+      </div>
+
+      <a href="tel:0850806745" class="flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-white px-2.5 py-1 rounded-md text-xs font-semibold transition">
+        <svg class="w-3.5 h-3.5 text-brand-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+        <span class="hidden sm:inline tabular-nums">085 0806 745</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VISUAL-FIRST WORKSPACE: 100% 3D VIEWPORT + 370px FLOATING DOCK        -->
+  <!-- ===================================================================== -->
+  <div class="flex-1 relative w-full h-[calc(100dvh-2.75rem)] lg:h-[calc(100dvh-3.5rem)] overflow-hidden flex flex-col lg:block">
+
+    <!-- 100% FULL-SCREEN ARCHVIZ 3D VIEWPORT -->
+    <main id="viewport-wrapper" class="studio-cyclorama relative lg:absolute lg:inset-0 w-full h-[40dvh] sm:h-[46dvh] lg:h-full select-none overflow-hidden transition-all duration-300 shrink-0">
+      <canvas id="three-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+
+      <!-- Subtle CAD Dimension Tags -->
+      <div id="dim-overlay-container" class="absolute inset-0 pointer-events-none overflow-hidden">
+        <div id="dim-width-tag" class="absolute -translate-x-1/2 -translate-y-1/2 bg-white/95 backdrop-blur-md text-brand-navy text-[11px] font-bold px-2.5 py-1 rounded-md border border-slate-300 shadow-sm tabular-nums flex items-center gap-1 transition-opacity">
+          <span id="dim-width-text">400 cm</span>
+        </div>
+        <div id="dim-height-tag" class="absolute -translate-x-1/2 -translate-y-1/2 bg-white/95 backdrop-blur-md text-brand-navy text-[11px] font-bold px-2.5 py-1 rounded-md border border-slate-300 shadow-sm tabular-nums flex items-center gap-1 transition-opacity">
+          <span id="dim-height-text">175 cm</span>
+        </div>
+      </div>
+
+      <!-- Desktop Top-Left Status Badges -->
+      <div class="hidden lg:flex absolute top-4 left-4 items-center gap-2 pointer-events-none z-10">
+        <div id="desktop-permit-pill" class="bg-white/90 backdrop-blur-md border border-slate-200/90 text-slate-800 text-xs font-semibold px-3 py-1.5 rounded-xl shadow-sm flex items-center gap-2">
+          <span id="desktop-permit-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="desktop-permit-text">Vergunningsvrij (Achterzijde)</span>
+        </div>
+        <div class="bg-white/90 backdrop-blur-md border border-slate-200/90 text-slate-700 text-xs font-medium px-3 py-1.5 rounded-xl shadow-sm tabular-nums">
+          Extra ruimte: <strong id="desktop-space-val" class="text-brand-navy">+7.4 m²</strong>
+        </div>
+        <div class="bg-white/90 backdrop-blur-md border border-slate-200/90 text-slate-700 text-xs font-medium px-3 py-1.5 rounded-xl shadow-sm flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-orange"></span>
+          <span>RC 6.3 Kingspan PIR</span>
+        </div>
+      </div>
+
+      <!-- Tactical Viewport Brand Watermark (Bottom-Left) -->
+      <div id="viewport-watermark" class="hidden sm:flex absolute bottom-3 left-4 pointer-events-none items-center gap-2.5 opacity-70 hover:opacity-100 transition select-none z-10">
+        <div class="w-7 h-7 rounded-lg bg-brand-navy border border-slate-700/60 flex items-center justify-center shadow-xs p-1">
+          <svg class="w-full h-full" viewBox="0 30 630 300" role="img" aria-hidden="true">
+            <path d="M206.8 43L406 54.7L619 301.5L436.5 321.6Z" fill="#EA580C" />
+            <path d="M198.6 50L219.3 74.2L186.2 110.8L253.3 114.4L418.9 315.5L346.5 323.3L164.1 101L26.2 251.5L13.3 251.5Z" fill="#EA580C" />
+            <path d="M161.9 116.3L182.7 140.7L153.5 173.4L212.6 176.4L324.2 312.5L267.2 319L144.5 164.6L37.5 279.8L14.1 279.6Z" fill="#EA580C" />
+            <path d="M142.8 180.1L159.4 200.6L63.4 307.5L25.2 308.6Z" fill="#EA580C" />
+            <path d="M181 247.9L185.8 248.2L187.8 250.2L188.1 264.6L187.6 266.3L184.3 268.8L173.7 269.5L166.7 268.9L164.9 266L164.9 252.5L165.3 251.5L168.7 249.2Z" fill="#8fd0f0" />
+            <path d="M154.2 250.5L156.9 251.3L158.1 253.6L158.5 266.1L157.7 268.2L155.6 269.8L152.9 270.1L142.2 270.5L140.2 269.8L138.9 266.8L138.9 254.9L139.3 253.8L142.4 251.9Z" fill="#8fd0f0" />
+            <path d="M181.9 274.2L186.1 275.1L187.8 277.2L188.1 291.2L187.6 293.1L186.4 294.2L183.8 295.1L169.2 294.8L167 294L165.2 291.6L164.9 278.9L166 276.2L168.6 274.9Z" fill="#8fd0f0" />
+            <path d="M145.8 275.2L155.3 275.2L158 277.1L158.5 278.2L158.5 291.5L156.5 293.8L142.5 293.8L140.8 293L139.8 291.7L139.2 290.1L139.5 277.6L141.5 275.8Z" fill="#8fd0f0" />
+          </svg>
+        </div>
+        <div class="leading-none">
+          <div class="font-display font-extrabold text-[11px] text-slate-800 tracking-tight">
+            <span>DAKKAPEL</span> <span class="text-brand-orange">FABRIEK</span>
+          </div>
+          <div class="text-[9px] text-slate-500 font-semibold tracking-wide">dakkapel-fabriek.nl • 085 0806 745</div>
+        </div>
+      </div>
+
+      <!-- Mobile Top-Right Expand 3D Button -->
+      <button id="btn-mobile-expand" type="button" class="lg:hidden absolute top-2.5 right-2.5 bg-white/90 backdrop-blur-md text-brand-navy border border-slate-200/80 px-2.5 py-1.5 rounded-lg shadow-sm text-[11px] font-semibold flex items-center gap-1 z-10">
+        <svg class="w-3.5 h-3.5 text-brand-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        <span id="expand-label">Groot 3D</span>
+      </button>
+
+      <!-- Raycast Hover Tooltip -->
+      <div id="raycast-tooltip" class="hidden fixed pointer-events-none z-30 bg-brand-navy/95 text-white text-[11px] font-semibold px-2.5 py-1.5 rounded-lg shadow-xl">
+        Klik om raamvak te wijzigen
+      </div>
+
+      <!-- SLEEK ARCHITECTURAL CAMERA HUD DOCK -->
+      <div class="absolute bottom-2.5 lg:bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1 bg-white/92 backdrop-blur-md border border-slate-200/90 px-1.5 py-1 rounded-xl shadow-xl pointer-events-auto max-w-[96vw] overflow-x-auto z-10">
+        <button data-cam="iso" class="cam-btn px-2.5 py-1 rounded-lg bg-brand-orange text-white text-[11px] font-bold whitespace-nowrap transition shadow-xs flex items-center gap-1.5">
+          <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          <span>3D Hoek</span>
+        </button>
+        <button data-cam="front" class="cam-btn px-2.5 py-1 rounded-lg text-brand-orange hover:bg-orange-50 text-[11px] font-semibold whitespace-nowrap transition flex items-center gap-1.5">
+          <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+          <span>Voor</span>
+        </button>
+        <button data-cam="side" class="cam-btn px-2.5 py-1 rounded-lg text-brand-orange hover:bg-orange-50 text-[11px] font-semibold whitespace-nowrap transition flex items-center gap-1.5">
+          <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 20 9-14 9 14H3z"/><line x1="12" y1="6" x2="12" y2="20"/></svg>
+          <span>Zij & Dak</span>
+        </button>
+        <button data-cam="interior" class="cam-btn px-2.5 py-1 rounded-lg text-brand-orange hover:bg-orange-50 text-[11px] font-semibold whitespace-nowrap transition flex items-center gap-1.5" title="Binnenkijken vanuit de zolderkamer recht naar voren">
+          <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Interieur</span>
+        </button>
+
+        <span class="h-3.5 w-px bg-slate-300 mx-0.5"></span>
+
+        <!-- Open/Close Windows Toggle -->
+        <button id="btn-toggle-windows" type="button" class="px-2 py-1 rounded-lg text-brand-orange hover:bg-orange-50 text-[11px] font-semibold flex items-center gap-1 whitespace-nowrap transition" title="Draai-kiepramen openen of sluiten">
+          <svg class="w-3.5 h-3.5 text-brand-orange shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12l9-3"/></svg>
+          <span id="window-anim-label">Open</span>
+        </button>
+
+        <!-- Toggle CAD Dimensions -->
+        <button id="btn-toggle-dims" type="button" class="px-2 py-1 rounded-lg text-brand-orange hover:bg-orange-50 text-[11px] font-semibold flex items-center gap-1 whitespace-nowrap transition" title="Toon/verberg maatvoering">
+          <svg class="w-3.5 h-3.5 text-brand-orange shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M6 8l-4 4 4 4M18 8l4 4-4 4"/></svg>
+          <span class="hidden sm:inline">Maten</span>
+        </button>
+
+        <!-- Studio Day / Evening Switch -->
+        <button id="btn-toggle-env" type="button" class="px-2 py-1 rounded-lg text-brand-orange hover:bg-orange-50 text-[11px] font-semibold flex items-center gap-1 whitespace-nowrap transition" title="Schakel tussen Studio Daglicht en Avond Sfeerlicht">
+          <svg class="w-3.5 h-3.5 text-brand-orange shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <span id="env-mode-label" class="hidden sm:inline">Studio</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- FLOATING RE-OPEN BUTTON (VISIBLE WHEN 370px PANEL IS COLLAPSED) -->
+    <button id="btn-reopen-config" type="button" class="hidden lg:hidden absolute top-4 right-4 z-20 bg-white/95 backdrop-blur-md border border-slate-200 text-brand-navy px-3.5 py-2 rounded-xl shadow-xl text-xs font-bold items-center gap-2 hover:bg-slate-50 transition">
+      <svg class="w-4 h-4 text-brand-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      <span>Configurator Openen</span>
+      <span id="reopen-badge-price" class="bg-brand-orange text-white text-[10px] px-2 py-0.5 rounded-full font-bold tabular-nums">€ 10.040</span>
+    </button>
+
+    <!-- =================================================================== -->
+    <!-- COMPACT 370px FLOATING ARCHITECTURAL CARD (RIGHT SIDEBAR)           -->
+    <!-- =================================================================== -->
+    <aside id="config-panel" class="w-full flex-1 lg:flex-none lg:absolute lg:top-3 lg:right-3 lg:bottom-3 lg:w-[370px] bg-white lg:bg-white/95 lg:backdrop-blur-xl lg:rounded-2xl lg:shadow-2xl border-t lg:border border-slate-200/90 flex flex-col z-20 transition-all duration-300 ease-in-out overflow-hidden shrink-0">
+
+      <!-- Header with "Focus 3D" Collapse Button -->
+      <div class="px-3.5 py-2.5 border-b border-slate-100 flex items-center justify-between shrink-0 bg-slate-50/70">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-brand-orange animate-pulse"></span>
+          <span class="font-display font-bold text-xs text-brand-navy tracking-tight">3D Dakkapel Configurator</span>
+        </div>
+        <button id="btn-focus-3d" type="button" class="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-slate-300 text-slate-700 hover:text-brand-navy text-[11px] font-bold shadow-xs transition" title="Verberg dit paneel voor een 100% vrij 3D studio zicht">
+          <svg class="w-3.5 h-3.5 text-brand-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+          <span>Focus 3D</span>
+        </button>
+      </div>
+
+      <!-- Mobile-First Status Bar -->
+      <div class="lg:hidden bg-slate-900 text-white px-3.5 py-1.5 flex items-center justify-between text-[11px] shrink-0">
+        <div class="flex items-center gap-1.5 truncate">
+          <span id="mobile-permit-dot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+          <span id="mobile-permit-text" class="font-medium text-slate-200 truncate">Vergunningsvrij (Achterzijde)</span>
+        </div>
+        <div class="font-semibold text-slate-300 shrink-0 tabular-nums">
+          Ruimtewinst: <strong id="mobile-space-val" class="text-brand-orange">+7.4 m²</strong>
+        </div>
+      </div>
+
+      <!-- Step Progress Navigation -->
+      <nav aria-label="Configuratie stappen" class="grid grid-cols-5 border-b border-slate-200 bg-slate-50 text-[10px] font-semibold text-slate-500 shrink-0">
+        <button data-step="1" class="step-tab py-2 border-b-2 border-brand-orange text-brand-navy bg-white flex flex-col items-center gap-0.5 transition">
+          <span class="text-[8px] font-bold uppercase tracking-wider text-brand-orange">Stap 1</span>
+          <span>Model</span>
+        </button>
+        <button data-step="2" class="step-tab py-2 border-b-2 border-transparent hover:text-slate-800 flex flex-col items-center gap-0.5 transition">
+          <span class="text-[8px] font-bold uppercase tracking-wider text-slate-400">Stap 2</span>
+          <span>Maat</span>
+        </button>
+        <button data-step="3" class="step-tab py-2 border-b-2 border-transparent hover:text-slate-800 flex flex-col items-center gap-0.5 transition">
+          <span class="text-[8px] font-bold uppercase tracking-wider text-slate-400">Stap 3</span>
+          <span>Kleur</span>
+        </button>
+        <button data-step="4" class="step-tab py-2 border-b-2 border-transparent hover:text-slate-800 flex flex-col items-center gap-0.5 transition">
+          <span class="text-[8px] font-bold uppercase tracking-wider text-slate-400">Stap 4</span>
+          <span>Opties</span>
+        </button>
+        <button data-step="5" class="step-tab py-2 border-b-2 border-transparent hover:text-slate-800 flex flex-col items-center gap-0.5 transition">
+          <span class="text-[8px] font-bold uppercase tracking-wider text-slate-400">Stap 5</span>
+          <span>Offerte</span>
+        </button>
+      </nav>
+
+      <!-- Scrollable Step Content -->
+      <div class="flex-1 overflow-y-auto p-3.5 space-y-4">
+
+        <!-- STEP 1: MODEL & DAKHELLING -->
+        <section id="step-1" class="step-panel space-y-3.5">
+          <div>
+            <h1 class="font-display text-sm font-extrabold text-brand-navy">1. Kies uw Dakkapel Model</h1>
+            <p class="text-[11px] text-slate-500 mt-0.5">Prefab gebouwd in Utrecht en in 1 dag wind- en waterdicht gemonteerd.</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button data-model="standaard" class="model-card text-left p-2 rounded-xl border-2 border-brand-orange bg-orange-50/30 transition flex flex-col justify-between">
+              <div>
+                <div class="flex justify-between items-start gap-1">
+                  <span class="font-bold text-xs text-brand-navy leading-tight">Standaard</span>
+                  <span class="text-[8px] font-bold uppercase bg-brand-orange text-white px-1 py-0.5 rounded shrink-0">Populair</span>
+                </div>
+                <p class="text-[10px] text-slate-500 mt-1 leading-snug">Met overstek &amp; daktrim.</p>
+              </div>
+              <span class="text-[10px] font-bold text-slate-600 mt-1.5">Basismodel</span>
+            </button>
+
+            <button data-model="kader" class="model-card text-left p-2 rounded-xl border-2 border-slate-200 hover:border-slate-300 transition flex flex-col justify-between">
+              <div>
+                <div class="flex justify-between items-start gap-1">
+                  <span class="font-bold text-xs text-brand-navy leading-tight">Kader Dakkapel</span>
+                </div>
+                <p class="text-[10px] text-slate-500 mt-1 leading-snug">Strak kubistisch kader.</p>
+              </div>
+              <span class="text-[10px] font-bold text-slate-700 mt-1.5 tabular-nums">+ € 650</span>
+            </button>
+
+            <button data-model="monumentaal" class="model-card text-left p-2 rounded-xl border-2 border-slate-200 hover:border-slate-300 transition flex flex-col justify-between">
+              <div>
+                <div class="flex justify-between items-start gap-1">
+                  <span class="font-bold text-xs text-brand-navy leading-tight">Monumentaal</span>
+                </div>
+                <p class="text-[10px] text-slate-500 mt-1 leading-snug">Kraallijst &amp; roeden.</p>
+              </div>
+              <span class="text-[10px] font-bold text-slate-700 mt-1.5 tabular-nums">+ € 950</span>
+            </button>
+
+            <button data-model="verlegde_nok" class="model-card text-left p-2 rounded-xl border-2 border-slate-200 hover:border-slate-300 transition flex flex-col justify-between">
+              <div>
+                <div class="flex justify-between items-start gap-1">
+                  <span class="font-bold text-xs text-brand-navy leading-tight">Verlegde Nok</span>
+                </div>
+                <p class="text-[10px] text-slate-500 mt-1 leading-snug">Maximale stahoogte.</p>
+              </div>
+              <span class="text-[10px] font-bold text-slate-700 mt-1.5 tabular-nums">+ € 3.200</span>
+            </button>
+          </div>
+
+          <div class="pt-2 border-t border-slate-200 space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Plaatsing op de woning</label>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button data-pos="achterzijde" class="pos-btn py-1.5 px-2.5 rounded-lg border-2 border-brand-orange bg-orange-50/30 text-left transition">
+                  <div class="text-xs font-bold text-brand-navy">Achterdakvlak</div>
+                  <div class="text-[10px] text-emerald-700 font-semibold">Vergunningsvrij</div>
+                </button>
+                <button data-pos="voorzijde" class="pos-btn py-1.5 px-2.5 rounded-lg border-2 border-slate-200 text-left transition">
+                  <div class="text-xs font-bold text-brand-navy">Voordakvlak</div>
+                  <div class="text-[10px] text-slate-500 font-medium">Vergunning nodig</div>
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2.5">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Type Dakpannen</label>
+                <select id="roof-type" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-semibold bg-white text-slate-800">
+                  <option value="antraciet_pan">Keramisch Antraciet Edelengobe</option>
+                  <option value="rode_pan">Natuurrood Keramische S-Golfpan</option>
+                  <option value="leisteen">Matzwart / Vlakke Muldenpan</option>
+                </select>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-bold text-slate-700 mb-0.5">
+                  <span>Dakhelling (Trigonometrisch Begrensd)</span>
+                  <span id="pitch-label" class="text-brand-orange tabular-nums font-extrabold">42°</span>
+                </div>
+                <input id="roof-pitch" type="range" min="32" max="55" value="42" class="w-full" />
+                <div class="flex justify-between text-[10px] text-slate-400 mt-0.5 tabular-nums">
+                  <span>Flauw (32°)</span>
+                  <span>Standaard (42°–45°)</span>
+                  <span>Steil (55°)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 2: MAATVOERING & RAAMVAKKEN -->
+        <section id="step-2" class="step-panel hidden space-y-3.5">
+          <div>
+            <h2 class="font-display text-sm font-extrabold text-brand-navy">2. Maatvoering & Vakverdeling</h2>
+            <p class="text-[11px] text-slate-500 mt-0.5">Kies de afmetingen. Klik in 3D of hieronder om een raam te wisselen.</p>
+          </div>
+
+          <div class="space-y-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <div>
+              <div class="flex justify-between items-baseline mb-0.5">
+                <label for="width-slider" class="text-xs font-bold text-slate-700">Totale Breedte</label>
+                <span id="width-label" class="text-xs font-extrabold text-brand-orange tabular-nums">400 cm (4.00m)</span>
+              </div>
+              <input id="width-slider" type="range" min="300" max="700" step="10" value="400" class="w-full" />
+              <div class="flex justify-between text-[10px] text-slate-400 mt-0.5 tabular-nums">
+                <span>3m</span>
+                <span>4m</span>
+                <span>5m</span>
+                <span>6m</span>
+                <span>7m</span>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-200">
+              <div class="flex justify-between items-baseline mb-0.5">
+                <label for="height-slider" class="text-xs font-bold text-slate-700">Uitwendige Hoogte</label>
+                <span id="height-label" class="text-xs font-bold text-brand-navy tabular-nums">175 cm (1.75m)</span>
+              </div>
+              <input id="height-slider" type="range" min="150" max="205" step="5" value="175" class="w-full" />
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold text-slate-700">Aantal Kozijnvakken</label>
+              <div id="bay-count-btns" class="flex gap-1"></div>
+            </div>
+
+            <div id="bays-editor" class="grid grid-cols-2 gap-2"></div>
+          </div>
+        </section>
+
+        <!-- STEP 3: MATERIAAL, KLEUREN & KERALIT -->
+        <section id="step-3" class="step-panel hidden space-y-3.5">
+          <div>
+            <h2 class="font-display text-sm font-extrabold text-brand-navy">3. Bekleding & RAL-Kleuren</h2>
+            <p class="text-[11px] text-slate-500 mt-0.5">Keuze uit onderhoudsarme Keralit rabatdelen of gladde HPL-panelen.</p>
+          </div>
+
+          <!-- Glass Tier -->
+          <div class="grid grid-cols-2 gap-2">
+            <button data-tier="casco" class="tier-btn text-left p-2.5 rounded-xl border-2 border-brand-orange bg-orange-50/30 transition">
+              <div class="font-bold text-xs text-brand-navy">Casco HR++</div>
+              <div class="text-[10px] text-slate-500 mt-0.5">U=1.1 • RC 6.3 PIR</div>
+            </button>
+            <button data-tier="luxe" class="tier-btn text-left p-2.5 rounded-xl border-2 border-slate-200 hover:border-slate-300 transition">
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-xs text-brand-navy">Luxe Triple</span>
+                <span class="text-[10px] font-bold text-brand-orange">+€1.950</span>
+              </div>
+              <p class="text-[10px] text-slate-500 mt-0.5">U=0.7 • Gyproc afwerking</p>
+            </button>
+          </div>
+
+          <!-- Cladding Profiling -->
+          <div class="grid grid-cols-2 gap-2">
+            <button data-cladding-style="sponning" class="cladding-style-btn text-left p-2.5 rounded-xl border-2 border-brand-orange bg-orange-50/30 transition">
+              <div class="text-xs font-bold text-brand-navy">Keralit Sponningdeel</div>
+              <div class="text-[10px] text-slate-500">Horizontaal rabat (+€350)</div>
+            </button>
+            <button data-cladding-style="glad" class="cladding-style-btn text-left p-2.5 rounded-xl border-2 border-slate-200 transition">
+              <div class="text-xs font-bold text-brand-navy">Strak Vlak (HPL)</div>
+              <div class="text-[10px] text-slate-500">Vlakke plaat (Standaard)</div>
+            </button>
+          </div>
+
+          <!-- Color Swatches -->
+          <div class="space-y-2.5">
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-bold text-slate-700">Zijwangen & Boeiboord</span>
+                <span id="label-cladding-color" class="font-semibold text-slate-500 text-[11px]">RAL 7016 Antraciet</span>
+              </div>
+              <div class="grid grid-cols-5 gap-1.5" data-color-target="claddingColor">
+                <button data-hex="#262b33" data-name="RAL 7016 Antraciet" class="color-swatch swatch-active h-7 rounded-lg bg-[#262b33] text-[9px] font-bold text-white">7016</button>
+                <button data-hex="#f8fafc" data-name="RAL 9016 Wit" class="color-swatch h-7 rounded-lg bg-[#f8fafc] border border-slate-300 text-[9px] font-bold text-slate-800">9016</button>
+                <button data-hex="#f2efe2" data-name="RAL 9001 Crème" class="color-swatch h-7 rounded-lg bg-[#f2efe2] border border-slate-300 text-[9px] font-bold text-slate-800">9001</button>
+                <button data-hex="#141619" data-name="RAL 9005 Gitzwart" class="color-swatch h-7 rounded-lg bg-[#141619] text-[9px] font-bold text-white">9005</button>
+                <button data-hex="#1b342c" data-name="RAL 6009 Groen" class="color-swatch h-7 rounded-lg bg-[#1b342c] text-[9px] font-bold text-white">6009</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-bold text-slate-700">Veka Kozijnprofiel</span>
+                <span id="label-frame-color" class="font-semibold text-slate-500 text-[11px]">RAL 9016 Wit</span>
+              </div>
+              <div class="grid grid-cols-4 gap-1.5" data-color-target="frameColor">
+                <button data-hex="#f8fafc" data-name="RAL 9016 Wit" class="color-swatch swatch-active h-7 rounded-lg bg-[#f8fafc] border border-slate-300 text-[9px] font-bold text-slate-800">9016 Wit</button>
+                <button data-hex="#f2efe2" data-name="RAL 9001 Crème" class="color-swatch h-7 rounded-lg bg-[#f2efe2] border border-slate-300 text-[9px] font-bold text-slate-800">9001 Crème</button>
+                <button data-hex="#262b33" data-name="RAL 7016 Antraciet" class="color-swatch h-7 rounded-lg bg-[#262b33] text-[9px] font-bold text-white">7016</button>
+                <button data-hex="#141619" data-name="RAL 9005 Gitzwart" class="color-swatch h-7 rounded-lg bg-[#141619] text-[9px] font-bold text-white">9005</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-bold text-slate-700">Draaiende Delen (Ramen)</span>
+                <span id="label-sash-color" class="font-semibold text-slate-500 text-[11px]">RAL 7016 Antraciet</span>
+              </div>
+              <div class="grid grid-cols-4 gap-1.5" data-color-target="sashColor">
+                <button data-hex="#262b33" data-name="RAL 7016 Antraciet" class="color-swatch swatch-active h-7 rounded-lg bg-[#262b33] text-[9px] font-bold text-white">7016</button>
+                <button data-hex="#f8fafc" data-name="RAL 9016 Wit" class="color-swatch h-7 rounded-lg bg-[#f8fafc] border border-slate-300 text-[9px] font-bold text-slate-800">9016</button>
+                <button data-hex="#141619" data-name="RAL 9005 Gitzwart" class="color-swatch h-7 rounded-lg bg-[#141619] text-[9px] font-bold text-white">9005</button>
+                <button data-hex="#1b342c" data-name="RAL 6009 Groen" class="color-swatch h-7 rounded-lg bg-[#1b342c] text-[9px] font-bold text-white">6009</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 4: EXTRA OPTIES & KORTINGEN -->
+        <section id="step-4" class="step-panel hidden space-y-3.5">
+          <div>
+            <h2 class="font-display text-sm font-extrabold text-brand-navy">4. Fabrieksopties</h2>
+            <p class="text-[11px] text-slate-500 mt-0.5">Volledig geïntegreerd en direct in onze fabriek ingebouwd.</p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="p-2.5 rounded-xl border border-slate-200 space-y-2">
+              <label class="flex items-center justify-between cursor-pointer">
+                <div>
+                  <div class="text-xs font-bold text-brand-navy">Somfy IO Rolluiken</div>
+                  <div class="text-[10px] text-slate-500">Ingebouwd in het overstek</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-xs font-bold text-slate-800 tabular-nums">+ € 890</span>
+                  <input id="opt-shutters" type="checkbox" class="w-4 h-4 accent-brand-orange rounded" />
+                </div>
+              </label>
+              <div id="shutter-slider-wrap" class="hidden pt-1.5 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
+                <span class="text-slate-600 font-medium text-[11px]">3D Stand:</span>
+                <input id="shutter-slider" type="range" min="0" max="95" value="40" class="w-32" />
+              </div>
+            </div>
+
+            <label class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 hover:border-slate-300 cursor-pointer transition">
+              <div>
+                <div class="text-xs font-bold text-brand-navy">All-Black Zonnepanelen (430Wp)</div>
+                <div class="text-[10px] text-slate-500">Gemonteerd op het EPDM dak</div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-xs font-bold text-slate-800 tabular-nums">+ € 1.150</span>
+                <input id="opt-solar" type="checkbox" class="w-4 h-4 accent-brand-orange rounded" />
+              </div>
+            </label>
+
+            <label class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 hover:border-slate-300 cursor-pointer transition">
+              <div>
+                <div class="text-xs font-bold text-brand-navy">Roedeverdeling in Glas</div>
+                <div class="text-[10px] text-slate-500">Authentieke klassieke vakken</div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-xs font-bold text-slate-800 tabular-nums">+ € 380</span>
+                <input id="opt-grids" type="checkbox" class="w-4 h-4 accent-brand-orange rounded" />
+              </div>
+            </label>
+
+            <label class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 hover:border-slate-300 cursor-pointer transition">
+              <div>
+                <div class="text-xs font-bold text-brand-navy">Duco Roosters & Horren</div>
+                <div class="text-[10px] text-slate-500">Zelfregelende ventilatie</div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-xs font-bold text-slate-800 tabular-nums">+ € 320</span>
+                <input id="opt-vents" type="checkbox" checked class="w-4 h-4 accent-brand-orange rounded" />
+              </div>
+            </label>
+          </div>
+
+          <!-- Early Booking & Neighbor Discounts -->
+          <div class="bg-emerald-950/5 border border-emerald-600/30 p-3 rounded-xl space-y-2">
+            <div class="text-xs font-bold text-emerald-950">Vroegboekkorting & Burenvoordeel</div>
+            <select id="opt-leadtime" class="w-full rounded-lg border border-emerald-600/40 px-2.5 py-1.5 text-xs font-semibold bg-white text-slate-900">
+              <option value="standard">Standaard: 6 tot 8 weken (0% toeslag)</option>
+              <option value="rush">Spoedplaatsing binnen 14 dagen (+ € 750)</option>
+              <option value="early_2">Over 4 - 6 maanden (2% Vroegboekkorting)</option>
+              <option value="early_4">Over 7 - 9 maanden (4% Vroegboekkorting)</option>
+              <option value="early_6">Over 10 - 24 maanden (6% Korting)</option>
+            </select>
+            <label class="flex items-center justify-between pt-0.5 cursor-pointer">
+              <span class="text-[11px] font-semibold text-slate-800">Samen met de buren plaatsen (<strong class="text-emerald-700">- € 450</strong>)</span>
+              <input id="opt-neighbor" type="checkbox" class="w-4 h-4 accent-emerald-600 rounded" />
+            </label>
+          </div>
+        </section>
+
+        <!-- STEP 5: OFFERTE AANVRAAG & SNAPSHOT -->
+        <section id="step-5" class="step-panel hidden space-y-3.5">
+          <div>
+            <h2 class="font-display text-sm font-extrabold text-brand-navy">5. Ontvang Uw 3D Offerte</h2>
+            <p class="text-[11px] text-slate-500 mt-0.5">Binnen enkele uren in uw mailbox inclusief officieel 3D-ontwerp.</p>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200 flex items-center gap-2.5">
+            <img id="quote-snapshot-img" alt="3D Dakkapel Ontwerp" class="w-20 h-16 object-cover rounded-lg border border-slate-300 bg-white shrink-0" />
+            <div class="text-xs space-y-0.5 min-w-0 flex-1">
+              <div id="summary-title" class="font-bold text-brand-navy truncate text-[11px]">Prefab Standaard (4.00m)</div>
+              <div id="summary-specs" class="text-slate-600 text-[10px]">3 vakken • RAL 7016 / 9016</div>
+              <div class="text-[10px] text-emerald-700 font-semibold">Inclusief telekraan & 1-dag montage</div>
+            </div>
+          </div>
+
+          <form id="quote-form" class="space-y-2.5">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Naam *</label>
+              <input required name="name" type="text" placeholder="Uw volledige naam" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Telefoon *</label>
+                <input required name="phone" type="tel" placeholder="06 - 12345678" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">E-mail *</label>
+                <input required name="email" type="email" placeholder="naam@voorbeeld.nl" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Postcode *</label>
+                <input required name="postcode" type="text" placeholder="3515 ET" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs uppercase" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Huisnr. *</label>
+                <input required name="housenumber" type="text" placeholder="77" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+              </div>
+            </div>
+
+            <button type="submit" id="submit-quote-btn" class="w-full py-2.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-xs shadow-lg shadow-orange-600/25 transition flex items-center justify-center gap-1.5">
+              <span>Offerte + 3D Ontwerp Aanvragen</span>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+
+            <div id="api-status-box" class="hidden p-2.5 rounded-xl text-xs"></div>
+          </form>
+        </section>
+
+      </div>
+
+      <!-- PRICE BREAKDOWN DRAWER -->
+      <div id="price-breakdown-drawer" class="hidden border-t border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs space-y-1">
+        <div class="flex items-center justify-between font-bold text-brand-navy pb-1 border-b border-slate-200">
+          <span>Prijsopbouw (All-in incl. BTW)</span>
+          <button id="btn-close-breakdown" type="button" class="text-slate-400 hover:text-slate-700 text-[11px]">Sluiten</button>
+        </div>
+        <div id="breakdown-lines" class="space-y-0.5 text-slate-600 tabular-nums max-h-32 overflow-y-auto text-[11px]"></div>
+      </div>
+
+      <!-- STICKY FOOTER WITH PRICE & STEP ACTIONS -->
+      <footer class="px-3.5 py-2.5 border-t border-slate-200 bg-brand-navy text-white flex items-center justify-between gap-2 shrink-0">
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-[9px] text-slate-400 uppercase tracking-wider font-semibold">All-in prijs</span>
+            <button id="btn-toggle-breakdown" type="button" class="text-[10px] text-brand-orange hover:underline font-semibold">
+              Specificatie
+            </button>
+          </div>
+          <div class="flex items-baseline gap-1.5">
+            <span id="live-price" class="font-display text-lg font-extrabold text-white tabular-nums">€ 10.040</span>
+            <span id="monthly-price" class="text-[10px] text-slate-400 font-medium tabular-nums hidden sm:inline">of € 160 / mnd</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button id="btn-prev-step" type="button" class="hidden px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold transition">Vorige</button>
+          <button id="btn-next-step" type="button" class="px-3.5 py-2 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-xs font-bold shadow-md shadow-orange-600/25 flex items-center gap-1 transition">
+            <span>Volgende</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </footer>
+
+    </aside>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 3D STUDIO ARCHVIZ ENGINE (THREE.JS R160)                              -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const WP_API_ENDPOINT = 'https://dakkapel-fabriek.nl/wp-json/dakkapel-fabriek/v1/quote';
+
+    // =========================================================================
+    // 1. CENTRAL CONFIGURATION STATE
+    // =========================================================================
+    const state = {
+      step: 1,
+      model: 'standaard',          // 'standaard' | 'kader' | 'monumentaal' | 'verlegde_nok'
+      position: 'achterzijde',
+      roofType: 'antraciet_pan',
+      roofPitch: 42,               // 32 to 55 degrees
+      widthCm: 400,
+      heightCm: 175,
+      bayCount: 3,
+      bays: ['draai_links', 'vast', 'draai_rechts'],
+      tier: 'casco',
+      claddingStyle: 'sponning',   // 'sponning' (Keralit rabat grooves) | 'glad' (HPL/Trespa)
+      claddingColor: '#262b33',
+      claddingName: 'RAL 7016 Antraciet',
+      frameColor: '#f8fafc',
+      frameName: 'RAL 9016 Wit',
+      sashColor: '#262b33',
+      sashName: 'RAL 7016 Antraciet',
+      shutters: false,
+      shutterOpenPct: 40,
+      windowsOpen: false,
+      windowOpenAngle: 0,
+      solar: false,
+      grids: false,
+      vents: true,
+      leadtime: 'standard',
+      neighborDiscount: false,
+      showDimensions: window.innerWidth >= 1024,
+      studioEvening: false,
+      mobileExpanded: false,
+      panelCollapsed: false,
+      calculatedPrice: 10040
+    };
+
+    // =========================================================================
+    // 2. STUDIO CYCLORAMA WEBGL RENDERER & SCENE
+    // =========================================================================
+    const canvas = document.getElementById('three-canvas');
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      alpha: true,
+      powerPreference: 'high-performance',
+      preserveDrawingBuffer: true
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+
+    const pmremGenerator = new THREE.PMREMGenerator(renderer);
+    const roomEnvTexture = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environment = roomEnvTexture;
+
+    const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+    camera.position.set(4.6, 2.35, 6.8);
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.target.set(0, 0.85, 0);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.maxPolarAngle = Math.PI / 2 + 0.08;
+    controls.minDistance = 1.8;
+    controls.maxDistance = 14.0;
+
+    // Lighting Setup
+    const keyLight = new THREE.DirectionalLight(0xfffef7, 2.45);
+    keyLight.position.set(5.5, 9.0, 6.2);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.camera.near = 1;
+    keyLight.shadow.camera.far = 22;
+    const sc = 5.8;
+    keyLight.shadow.camera.left = -sc;
+    keyLight.shadow.camera.right = sc;
+    keyLight.shadow.camera.top = sc;
+    keyLight.shadow.camera.bottom = -sc;
+    keyLight.shadow.bias = -0.00035;
+    keyLight.shadow.normalBias = 0.015;
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0xe2e8f0, 0.9);
+    fillLight.position.set(-6.2, 4.2, 4.0);
+    scene.add(fillLight);
+
+    const atticSunbeam = new THREE.DirectionalLight(0xfff8ed, 1.8);
+    atticSunbeam.position.set(2.0, 4.5, 5.0);
+    scene.add(atticSunbeam);
+
+    const atticGlowLight = new THREE.PointLight(0xffedd5, 1.35, 7.0);
+    atticGlowLight.position.set(0, 1.1, -0.3);
+    scene.add(atticGlowLight);
+
+    // Soft Studio Ground Shadow
+    function createSoftContactShadowTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(128, 128, 18, 128, 128, 124);
+      g.addColorStop(0.0, 'rgba(15, 23, 42, 0.32)');
+      g.addColorStop(0.55, 'rgba(15, 23, 42, 0.10)');
+      g.addColorStop(1.0, 'rgba(15, 23, 42, 0.0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 256, 256);
+      return new THREE.CanvasTexture(c);
+    }
+    const groundShadowMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(12.0, 8.0),
+      new THREE.MeshBasicMaterial({ map: createSoftContactShadowTexture(), transparent: true, depthWrite: false })
+    );
+    groundShadowMesh.rotation.x = -Math.PI / 2;
+    groundShadowMesh.position.set(0, -0.92, -0.2);
+    scene.add(groundShadowMesh);
+
+    // =========================================================================
+    // 3. OFFICIAL BRAND ICON PATHS & PROCEDURAL TEXTURES
+    // =========================================================================
+    const DFL_ROOF_PATHS = [
+      'M206.8 43L406 54.7L619 301.5L436.5 321.6Z',
+      'M198.6 50L219.3 74.2L186.2 110.8L253.3 114.4L418.9 315.5L346.5 323.3L164.1 101L26.2 251.5L13.3 251.5Z',
+      'M161.9 116.3L182.7 140.7L153.5 173.4L212.6 176.4L324.2 312.5L267.2 319L144.5 164.6L37.5 279.8L14.1 279.6Z',
+      'M142.8 180.1L159.4 200.6L63.4 307.5L25.2 308.6Z'
+    ];
+    const DFL_PANE_PATHS = [
+      'M181 247.9L185.8 248.2L187.8 250.2L188.1 264.6L187.6 266.3L184.3 268.8L173.7 269.5L166.7 268.9L164.9 266L164.9 252.5L165.3 251.5L168.7 249.2Z',
+      'M154.2 250.5L156.9 251.3L158.1 253.6L158.5 266.1L157.7 268.2L155.6 269.8L152.9 270.1L142.2 270.5L140.2 269.8L138.9 266.8L138.9 254.9L139.3 253.8L142.4 251.9Z',
+      'M181.9 274.2L186.1 275.1L187.8 277.2L188.1 291.2L187.6 293.1L186.4 294.2L183.8 295.1L169.2 294.8L167 294L165.2 291.6L164.9 278.9L166 276.2L168.6 274.9Z',
+      'M145.8 275.2L155.3 275.2L158 277.1L158.5 278.2L158.5 291.5L156.5 293.8L142.5 293.8L140.8 293L139.8 291.7L139.2 290.1L139.5 277.6L141.5 275.8Z'
+    ];
+
+    function createOpenBookCanvasTexture() {
+      const c = document.createElement('canvas');
+      c.width = 2048;
+      c.height = 1024;
+      const ctx = c.getContext('2d');
+
+      // Warm Ivory ArchViz Paper
+      ctx.fillStyle = '#faf8f4';
+      ctx.fillRect(0, 0, 2048, 1024);
+
+      // Spine fold gradient
+      const spine = ctx.createLinearGradient(960, 0, 1088, 0);
+      spine.addColorStop(0, 'rgba(0,0,0,0)');
+      spine.addColorStop(0.48, 'rgba(15, 23, 42, 0.28)');
+      spine.addColorStop(0.52, 'rgba(15, 23, 42, 0.35)');
+      spine.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = spine;
+      ctx.fillRect(960, 0, 128, 1024);
+
+      // Page Borders
+      ctx.strokeStyle = '#e2d8c3';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(60, 50, 890, 924);
+      ctx.strokeRect(1098, 50, 890, 924);
+
+      // LEFT PAGE: DAKKAPEL FABRIEK OFFICIAL LOGO + ARCHITECTURAL DRAWING
+      ctx.fillStyle = '#0B1324';
+      ctx.beginPath();
+      ctx.roundRect(96, 88, 58, 58, 12);
+      ctx.fill();
+
+      // Official Logo Icon
+      ctx.save();
+      ctx.translate(99, 93);
+      ctx.scale(0.086, 0.086);
+      ctx.fillStyle = '#EA580C';
+      DFL_ROOF_PATHS.forEach(d => ctx.fill(new Path2D(d), 'evenodd'));
+      ctx.fillStyle = '#8fd0f0';
+      DFL_PANE_PATHS.forEach(d => ctx.fill(new Path2D(d), 'evenodd'));
+      ctx.restore();
+
+      ctx.fillStyle = '#0B1324';
+      ctx.font = 'bold 36px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('DAKKAPEL', 170, 125);
+      ctx.fillStyle = '#EA580C';
+      ctx.fillText('FABRIEK', 376, 125);
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = '600 15px "Inter", sans-serif';
+      ctx.fillText('BOUWTECHNISCHE ARCHITECTUURTEKENING • PREFAB MAATWERK', 170, 150);
+
+      // Blueprint Box
+      ctx.fillStyle = '#f1f5f9';
+      ctx.fillRect(100, 180, 810, 480);
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(100, 180, 810, 480);
+
+      // Grid
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+      ctx.lineWidth = 1;
+      for (let gx = 130; gx < 900; gx += 30) {
+        ctx.beginPath(); ctx.moveTo(gx, 180); ctx.lineTo(gx, 660); ctx.stroke();
+      }
+      for (let gy = 210; gy < 650; gy += 30) {
+        ctx.beginPath(); ctx.moveTo(100, gy); ctx.lineTo(910, gy); ctx.stroke();
+      }
+
+      // 2D Roof slope & Dormer diagram
+      ctx.strokeStyle = '#0B1324';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(140, 610); ctx.lineTo(430, 610); ctx.lineTo(840, 240);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#EA580C';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(430, 610); ctx.lineTo(430, 310); ctx.lineTo(760, 310);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#0284c7';
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(440, 330, 280, 260);
+      ctx.strokeRect(450, 335, 125, 250);
+      ctx.strokeRect(585, 335, 125, 250);
+
+      ctx.fillStyle = '#0B1324';
+      ctx.font = 'bold 16px "Inter", sans-serif';
+      ctx.fillText('Breedte: 4000 mm  |  Hoogte: 1750 mm', 450, 295);
+      ctx.fillStyle = '#EA580C';
+      ctx.fillText('Trigonometrisch Begrensd: z = z₀ - (y - y₀)/tan(θ)', 130, 215);
+      ctx.fillStyle = '#059669';
+      ctx.fillText('RC-waarde: 6.3 m²K/W (Kingspan PIR)', 130, 240);
+      ctx.fillText('KOMO BRL 4101 & CE Keurmerk Utrecht', 130, 265);
+
+      ctx.fillStyle = '#334155';
+      ctx.font = '15px "Inter", sans-serif';
+      ctx.fillText('Massief vurenhouten gordingen & dubbele raveelbalken vangen de kapconstructie', 100, 705);
+      ctx.fillText('naadloos op. De zijwangen zijn voorzien van Keralit rabat-profilering', 100, 735);
+      ctx.fillText('en een waterkerende zinken bakgoot conform NEN 6069 & Bbl 2026.', 100, 765);
+
+      // Official Stamp Badge
+      ctx.strokeStyle = '#059669';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(100, 810, 460, 105);
+      ctx.fillStyle = '#059669';
+      ctx.font = 'bold 15px "Inter", sans-serif';
+      ctx.fillText('OFFICIEEL FABRIEKSCERTIFICAAT • UTRECHT', 120, 840);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '600 13px "Inter", sans-serif';
+      ctx.fillText('Eigen fabriek: Rutherfordweg 75, Utrecht', 120, 866);
+      ctx.fillText('Montage: Binnen 1 werkdag wind- en waterdicht geplaatst', 120, 890);
+
+      // RIGHT PAGE: BRAND GUARANTEE & PROMINENT DAKKAPEL-FABRIEK.NL
+      ctx.fillStyle = '#0B1324';
+      ctx.font = 'bold 30px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('PREFAB MAATWERK GARANTIE', 1130, 120);
+
+      ctx.fillStyle = '#EA580C';
+      ctx.font = 'bold 18px "Inter", sans-serif';
+      ctx.fillText('15 JAAR VOLLEDIGE FABRIEKSGARANTIE', 1130, 155);
+
+      const checklist = [
+        '100% Waterdichte EPDM dakbedekking met aluminium kraaltrim',
+        'Hoogwaardige Veka kunststof meerkamerprofielen met staalversterking',
+        'HR+++ Triple isolatieglas (Ug = 0.7 W/m²K) met warme-edge spacer',
+        'Geïntegreerde Somfy IO elektrische rolluiken met zijgeleiders',
+        'Roto NT verdekt beslag met titanium meerpuntssluiting & kierstand',
+        'Afgetimmerde Gyproc binnenbetimmering & vensterbank',
+        'Hoogwaardige afwerking met naadloze aansluiting op kapconstructie'
+      ];
+
+      checklist.forEach((item, idx) => {
+        const by = 215 + idx * 46;
+        ctx.fillStyle = '#EA580C';
+        ctx.beginPath();
+        ctx.arc(1145, by - 5, 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 12px "Inter", sans-serif';
+        ctx.fillText('✓', 1141, by - 1);
+
+        ctx.fillStyle = '#1e293b';
+        ctx.font = '500 15px "Inter", sans-serif';
+        ctx.fillText(item, 1170, by);
+      });
+
+      // Huge Website Card
+      ctx.fillStyle = '#0B1324';
+      ctx.beginPath();
+      ctx.roundRect(1130, 580, 820, 185, 18);
+      ctx.fill();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 18px "Inter", sans-serif';
+      ctx.fillText('BEZOEK DE ONLINE 3D STUDIO & CONFIGURATOR:', 1165, 625);
+
+      ctx.fillStyle = '#EA580C';
+      ctx.font = 'bold 44px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('www.dakkapel-fabriek.nl', 1165, 680);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 18px "Inter", sans-serif';
+      ctx.fillText('Klantenservice: 085 0806 745  •  info@dakkapel-fabriek.nl', 1165, 730);
+
+      // Orange Circular Seal
+      ctx.save();
+      ctx.translate(1780, 845);
+      ctx.rotate(-0.14);
+      ctx.strokeStyle = '#EA580C';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(0, 0, 68, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, 60, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = '#EA580C';
+      ctx.font = 'bold 10px "Inter", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('DAKKAPEL FABRIEK UTRECHT', 0, -38);
+      ctx.fillText('100% PREFAB KWALITEIT', 0, 48);
+      ctx.font = 'bold 16px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('GEGARANDEERD', 0, 5);
+      ctx.restore();
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 14px "Inter", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('Pagina 12  •  Bouwtechnische Specificaties', 100, 950);
+      ctx.textAlign = 'right';
+      ctx.fillText('dakkapel-fabriek.nl  •  Pagina 13', 1948, 950);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 8;
+      return tex;
+    }
+
+    function createLogoWallMuralTexture() {
+      const c = document.createElement('canvas');
+      c.width = 1024;
+      c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, 1024, 512);
+
+      ctx.save();
+      // Icon bounding box: X=[13.3, 619.0] (W=605.7), Y=[43.0, 323.3] (H=280.3)
+      const scale = 1.35;
+      const ox = (1024 - 605.7 * scale) / 2 - 13.3 * scale;
+      const oy = (512 - 280.3 * scale) / 2 - 43.0 * scale;
+      ctx.translate(ox, oy);
+      ctx.scale(scale, scale);
+
+      // Draw sloped roof chevron marks in authentic brand blue (#005582)
+      ctx.fillStyle = '#005582';
+      DFL_ROOF_PATHS.forEach(d => {
+        ctx.fill(new Path2D(d), 'evenodd');
+      });
+
+      // Draw 4 window panes in soft brand blue (#005582)
+      ctx.fillStyle = '#005582';
+      DFL_PANE_PATHS.forEach(d => {
+        ctx.fill(new Path2D(d), 'evenodd');
+      });
+
+      ctx.restore();
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    function createPolishedOakFloorTexture() {
+      const c = document.createElement('canvas');
+      c.width = 1024;
+      c.height = 1024;
+      const ctx = c.getContext('2d');
+
+      // Base warm natural oak tone
+      ctx.fillStyle = '#caa171';
+      ctx.fillRect(0, 0, 1024, 1024);
+
+      const plankCount = 16;
+      const plankH = 1024 / plankCount; // 64px per plank width
+
+      // Natural architectural oak hue nuances
+      const plankTones = ['#c79d6b', '#caa171', '#d2aa7a', '#c29663', '#cca476', '#bd915d'];
+
+      for (let i = 0; i < plankCount; i++) {
+        const py = i * plankH;
+        ctx.fillStyle = plankTones[i % plankTones.length];
+        ctx.fillRect(0, py, 1024, plankH);
+
+        // Subtle realistic woodgrain striations
+        ctx.fillStyle = 'rgba(92, 53, 16, 0.06)';
+        for (let g = 0; g < 7; g++) {
+          const gy = py + (g + 1) * (plankH / 8) + (Math.sin(i * 2.7 + g * 1.3) * 1.8);
+          ctx.fillRect(0, gy, 1024, 1.2);
+        }
+
+        // Precision micro-bevel shadow line between planks
+        ctx.fillStyle = 'rgba(48, 26, 8, 0.22)';
+        ctx.fillRect(0, py + plankH - 1.5, 1024, 1.5);
+        // Bevel top specular highlight
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+        ctx.fillRect(0, py, 1024, 1.0);
+
+        // Staggered plank butt joints
+        const offset = (i * 285) % 512;
+        for (let x = offset; x < 1024; x += 512) {
+          ctx.fillStyle = 'rgba(48, 26, 8, 0.25)';
+          ctx.fillRect(x, py, 1.5, plankH);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
+          ctx.fillRect(x + 1.5, py, 1.0, plankH);
+        }
+      }
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(1.0, 1.0); // Directly controlled by world UV mapping
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 8;
+      return tex;
+    }
+
+    // Helper to map floor UVs seamlessly to global world coordinates (zero seams or mismatch)
+    function applyWorldUVsToFloor(geo, posX, posZ, scale = 1.35) {
+      const pos = geo.attributes.position;
+      const uvs = geo.attributes.uv;
+      for (let i = 0; i < pos.count; i++) {
+        const wx = pos.getX(i) + posX;
+        const wz = pos.getZ(i) + posZ;
+        uvs.setXY(i, wx / scale, wz / scale);
+      }
+      uvs.needsUpdate = true;
+    }
+
+    // =========================================================================
+    // 4. PHYSICALLY BASED MATERIALS
+    // =========================================================================
+    const mats = {
+      ceramicTile: new THREE.MeshPhysicalMaterial({
+        color: 0x242830,
+        roughness: 0.28,
+        metalness: 0.06,
+        clearcoat: 0.35,
+        clearcoatRoughness: 0.25,
+        envMapIntensity: 1.1
+      }),
+      timberRafter: new THREE.MeshStandardMaterial({
+        color: 0xd6af7b,
+        roughness: 0.65
+      }),
+      tileBatten: new THREE.MeshStandardMaterial({
+        color: 0xc49a68,
+        roughness: 0.72
+      }),
+      pirInsulation: new THREE.MeshPhysicalMaterial({
+        color: state.claddingColor,
+        roughness: 0.36,
+        metalness: 0.04,
+        clearcoat: 0.15
+      }),
+      gyproc: new THREE.MeshStandardMaterial({
+        color: 0xf8fafc,
+        roughness: 0.85
+      }),
+      oakFloor: new THREE.MeshStandardMaterial({
+        color: 0xc29361,
+        roughness: 0.48
+      }),
+      polishedOakFloor: new THREE.MeshPhysicalMaterial({
+        map: createPolishedOakFloorTexture(),
+        roughness: 0.18,
+        metalness: 0.02,
+        clearcoat: 0.82,
+        clearcoatRoughness: 0.14,
+        reflectivity: 0.85,
+        envMapIntensity: 1.25
+      }),
+      polishedCeiling: new THREE.MeshStandardMaterial({
+        color: 0xf9f9fa,
+        roughness: 0.82,
+        metalness: 0.01
+      }),
+      ledSpotLens: new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        emissive: 0xffeedd,
+        emissiveIntensity: 1.15
+      }),
+      zinc: new THREE.MeshStandardMaterial({
+        color: 0xa4b0be,
+        metalness: 0.82,
+        roughness: 0.32
+      }),
+      kneeWall: new THREE.MeshStandardMaterial({
+        color: 0xf1f5f9,
+        roughness: 0.75
+      }),
+      kneeDoor: new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        roughness: 0.4
+      }),
+      cladding: new THREE.MeshPhysicalMaterial({
+        color: state.claddingColor,
+        roughness: 0.36,
+        metalness: 0.04,
+        clearcoat: 0.15,
+        envMapIntensity: 0.9
+      }),
+      grooveShadow: new THREE.MeshBasicMaterial({ color: 0x0f172a }),
+      frame: new THREE.MeshPhysicalMaterial({
+        color: state.frameColor,
+        roughness: 0.22,
+        metalness: 0.03,
+        clearcoat: 0.45,
+        clearcoatRoughness: 0.18
+      }),
+      sash: new THREE.MeshPhysicalMaterial({
+        color: state.sashColor,
+        roughness: 0.22,
+        metalness: 0.03,
+        clearcoat: 0.45,
+        clearcoatRoughness: 0.18
+      }),
+      epdmGasket: new THREE.MeshStandardMaterial({
+        color: 0x111318,
+        roughness: 0.8
+      }),
+      glass: new THREE.MeshPhysicalMaterial({
+        color: 0xe0f2fe,
+        transparent: true,
+        opacity: 0.28,
+        roughness: 0.02,
+        metalness: 0.1,
+        reflectivity: 1.0,
+        clearcoat: 1.0,
+        envMapIntensity: 1.9,
+        side: THREE.DoubleSide
+      }),
+      aluTrim: new THREE.MeshStandardMaterial({
+        color: 0x242830,
+        roughness: 0.55,
+        metalness: 0.15
+      }),
+      leadFlashing: new THREE.MeshStandardMaterial({
+        color: 0x3d434d,
+        roughness: 0.85,
+        metalness: 0.08
+      }),
+      subRoofFoil: new THREE.MeshStandardMaterial({
+        color: 0x1e242b,
+        roughness: 0.88,
+        metalness: 0.05
+      }),
+      epdmRoof: new THREE.MeshStandardMaterial({
+        color: 0x141518,
+        roughness: 0.90
+      }),
+      shutterSlat: new THREE.MeshStandardMaterial({
+        color: 0x1e2530,
+        roughness: 0.38,
+        metalness: 0.35
+      }),
+      solarPanel: new THREE.MeshPhysicalMaterial({
+        color: 0x090d16,
+        roughness: 0.1,
+        metalness: 0.75,
+        clearcoat: 0.95
+      }),
+      rug: new THREE.MeshStandardMaterial({
+        color: 0xdfd8cc,
+        roughness: 0.95
+      }),
+      tableOak: new THREE.MeshStandardMaterial({
+        color: 0xc89968,
+        roughness: 0.42
+      }),
+      tableLegBrass: new THREE.MeshStandardMaterial({
+        color: 0xd4af37,
+        metalness: 0.85,
+        roughness: 0.25
+      }),
+      ceramicVase: new THREE.MeshPhysicalMaterial({
+        color: 0xf6f3ec,
+        roughness: 0.18,
+        metalness: 0.02,
+        clearcoat: 0.55,
+        clearcoatRoughness: 0.15,
+        envMapIntensity: 1.15
+      }),
+      eucalyptusLeaf: new THREE.MeshStandardMaterial({
+        color: 0x5a7d66,
+        roughness: 0.65,
+        side: THREE.DoubleSide
+      }),
+      stemGreen: new THREE.MeshStandardMaterial({
+        color: 0x3d543e,
+        roughness: 0.7
+      }),
+      flowerPeach: new THREE.MeshStandardMaterial({
+        color: 0xfde4cf,
+        roughness: 0.45,
+        side: THREE.DoubleSide
+      }),
+      porcelain: new THREE.MeshPhysicalMaterial({
+        color: 0xffffff,
+        roughness: 0.12,
+        metalness: 0.02,
+        clearcoat: 0.95,
+        clearcoatRoughness: 0.08,
+        reflectivity: 0.92,
+        envMapIntensity: 1.25
+      }),
+      coffeeLiquid: new THREE.MeshPhysicalMaterial({
+        color: 0x3b1d11,
+        roughness: 0.08,
+        clearcoat: 0.95,
+        reflectivity: 0.9
+      }),
+      paperEdge: new THREE.MeshStandardMaterial({
+        color: 0xf6f0e2,
+        roughness: 0.92
+      }),
+      silkRibbon: new THREE.MeshStandardMaterial({
+        color: 0xbe3e12,
+        roughness: 0.38,
+        side: THREE.DoubleSide
+      }),
+      bookCover: new THREE.MeshStandardMaterial({
+        color: 0x0b1324,
+        roughness: 0.55
+      }),
+      bookPages: new THREE.MeshStandardMaterial({
+        map: createOpenBookCanvasTexture(),
+        roughness: 0.35
+      }),
+      wallMural: new THREE.MeshStandardMaterial({
+        map: createLogoWallMuralTexture(),
+        transparent: true,
+        opacity: 0.95,
+        roughness: 0.75,
+        polygonOffset: true,
+        polygonOffsetFactor: -1,
+        polygonOffsetUnits: -1,
+        side: THREE.DoubleSide
+      })
+    };
+
+    // Build Single 3D S-Curved Dutch Tile Geometry
+    function createSingle3DRoofTileGeometry(tileW = 0.24, tileLen = 0.36) {
+      const geo = new THREE.BoxGeometry(tileW, 0.022, tileLen, 10, 1, 2);
+      const pos = geo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i);
+        const z = pos.getZ(i);
+        const nx = (x / (tileW / 2));
+        const waveY = Math.sin(nx * Math.PI) * 0.024;
+        const noseLift = ((z + tileLen / 2) / tileLen) * 0.018;
+        pos.setY(i, pos.getY(i) + waveY + noseLift);
+      }
+      geo.computeVertexNormals();
+      return geo;
+    }
+    const masterRoofTileGeo = createSingle3DRoofTileGeometry();
+
+    const rootGroup = new THREE.Group();
+    scene.add(rootGroup);
+
+    let interactiveBayMeshes = [];
+    let animatedSashPivots = [];
+
+    // =========================================================================
+    // 5. ARCHITECTURAL ROOF MAQUETTE & DORMER BUILDER
+    // =========================================================================
+    function rebuildDormerGeometry() {
+      interactiveBayMeshes = [];
+      animatedSashPivots = [];
+
+      while (rootGroup.children.length > 0) {
+        rootGroup.remove(rootGroup.children[0]);
+      }
+
+      // Update dynamic materials
+      mats.cladding.color.set(state.claddingColor);
+      mats.pirInsulation.color.set(state.claddingColor);
+      mats.frame.color.set(state.frameColor);
+      mats.sash.color.set(state.sashColor);
+
+      if (state.roofType === 'antraciet_pan') {
+        mats.ceramicTile.color.set(0x23272f);
+        mats.ceramicTile.clearcoat = 0.38;
+      } else if (state.roofType === 'rode_pan') {
+        mats.ceramicTile.color.set(0x96321e);
+        mats.ceramicTile.clearcoat = 0.25;
+      } else {
+        mats.ceramicTile.color.set(0x14171c);
+        mats.ceramicTile.clearcoat = 0.12;
+      }
+
+      // -----------------------------------------------------------------------
+      // EXACT TRIGONOMETRIC ROOF & DORMER DATUM
+      // -----------------------------------------------------------------------
+      // (y0, z0) anchored strictly at dormer sill:
+      // z_roof(y) = z0 - (y - y0) / tan(theta)
+      // y_roof(z) = y0 + (z0 - z) * tan(theta)
+      const y0 = 0.0;
+      const z0 = 0.85;
+
+      const W = state.widthCm / 100;
+      const H = state.heightCm / 100;
+      const pitchRad = THREE.MathUtils.degToRad(state.roofPitch);
+      const tanTheta = Math.tan(pitchRad);
+      const cosTheta = Math.cos(pitchRad);
+      const sinTheta = Math.sin(pitchRad);
+
+      const isVerlegdeNok = state.model === 'verlegde_nok';
+      const D = isVerlegdeNok
+        ? (H + 0.35) / tanTheta
+        : H / tanTheta;
+
+      const tileStepX = 0.22;
+      const tileW = 0.24;
+      const tileLen = 0.36;
+
+      // Exact verge-aligned roof width: 5 flank columns on each side, perfectly flush with verge edge
+      const numFlankCols = Math.max(5, Math.ceil(1.10 / tileStepX));
+      const flankOuterEdge = W / 2 + tileStepX / 2 + (numFlankCols - 1) * tileStepX + tileW / 2;
+      const maquetteWidth = flankOuterEdge * 2;
+      const sideThick = 0.16;
+      const innerW = W - sideThick * 2;
+
+      // -----------------------------------------------------------------------
+      // 100% MATHEMATICALLY BOUNDED POLISHED OAK ATTIC FLOOR (ZOLDERVLOER)
+      // -----------------------------------------------------------------------
+      // Finished floor elevation: 12cm below sill datum
+      const yFloor = y0 - 0.12;
+      const zRoomBack = z0 - D - 1.65;
+
+      // Window frame sill elevation (raises the window frame cleanly above the tile wave peaks):
+      const ySill = y0 + 0.11;
+
+      // Single continuous polished oak floor covering the full attic space
+      const totalFloorLen = z0 - zRoomBack;
+      const floorMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(maquetteWidth - 0.2, 0.04, totalFloorLen),
+        mats.polishedOakFloor
+      );
+      floorMesh.position.set(0, yFloor - 0.02, zRoomBack + totalFloorLen / 2);
+      applyWorldUVsToFloor(floorMesh.geometry, 0, zRoomBack + totalFloorLen / 2);
+      floorMesh.receiveShadow = true;
+      rootGroup.add(floorMesh);
+
+      // Interior Window Sill (Vensterbank)
+      const sill = new THREE.Mesh(
+        new RoundedBoxGeometry(innerW - 0.02, 0.025, 0.22, 3, 0.006),
+        mats.frame
+      );
+      sill.position.set(0, ySill + 0.012, z0 - 0.11);
+      rootGroup.add(sill);
+
+      // Finished Interior Breastwork Wall (Borstwering onder vensterbank tot aan vloer)
+      const sillRiserH = Math.max(0.08, ySill - yFloor);
+      const interiorSillApron = new THREE.Mesh(
+        new THREE.BoxGeometry(innerW, sillRiserH, 0.024),
+        mats.polishedCeiling
+      );
+      interiorSillApron.position.set(0, yFloor + sillRiserH / 2, z0 - 0.03);
+      interiorSillApron.receiveShadow = true;
+      rootGroup.add(interiorSillApron);
+
+      // -----------------------------------------------------------------------
+      // MULTI-LAYER ROOF CROSS-SECTION & ROOF MAQUETTE
+      // -----------------------------------------------------------------------
+      const roofH = 0.19;
+      const H_cheek = H + roofH - 0.02;
+      const D_cheek = H_cheek / tanTheta;
+      const sRoofJunction = isVerlegdeNok
+        ? (H + 0.35 + 0.17) / sinTheta
+        : H_cheek / sinTheta;
+
+      // Pivot anchored to datum (0, y0, z0) and rotated by exact pitchRad
+      const roofGroup = new THREE.Group();
+      roofGroup.position.set(0, y0, z0);
+      roofGroup.rotation.x = pitchRad;
+      rootGroup.add(roofGroup);
+
+      // Unified batten row stepping across the whole roof:
+      const dormerSpan = (sRoofJunction + 0.08) - (-0.20);
+      const numDormerSteps = Math.max(1, Math.round(dormerSpan / 0.265));
+      const step = dormerSpan / numDormerSteps;
+
+      // Slope distances: s = 0 at sill (datum), s > 0 goes up to ridge, s < 0 goes down to eave
+      // 4 full front rows (k = -3, -2, -1, 0) with lowestRowS ensuring 100% tile coverage of the bottom roof deck:
+      const lowestRowS = -0.20 - 3 * step;
+      const sEave = lowestRowS - 0.10;
+      const sTop = isVerlegdeNok ? (H + 0.35) / sinTheta : H / sinTheta;
+      const sRidge = sRoofJunction + 1.25;
+      const totalSlopeLen = sRidge - sEave;
+      const slopeCenterS = (sRidge + sEave) / 2;
+
+      // In local coordinates: z_loc = -s
+      const zEave = -sEave;
+      const zTopCut = -sRoofJunction;
+      const zRidge = -sRidge;
+
+      const flankW = (maquetteWidth - W) / 2;
+
+      // 1. Polished Gyproc Interior Ceiling Lining (Sloping Roof Plafond)
+      // Bottom strip Gyproc below dormer (finishes & polishes the interior roof below wood floor)
+      const botGypLen = -sEave;
+      const botGyp = new THREE.Mesh(
+        new THREE.BoxGeometry(maquetteWidth, 0.016, botGypLen),
+        mats.polishedCeiling
+      );
+      botGyp.position.set(0, -0.15, botGypLen / 2);
+      botGyp.receiveShadow = true;
+      roofGroup.add(botGyp);
+
+      // Top strip Gyproc above dormer: covers full sloping ceiling from ridge down to dormer trimmer
+      const topGypLen = sRidge - sTop;
+      const topGyp = new THREE.Mesh(
+        new THREE.BoxGeometry(maquetteWidth, 0.016, topGypLen),
+        mats.polishedCeiling
+      );
+      topGyp.position.set(0, -0.15, -sTop - topGypLen / 2);
+      topGyp.receiveShadow = true;
+      roofGroup.add(topGyp);
+
+      // Flank ceilings to cleanly cover the underside of rafters & insulation beside dormer
+      [-1, 1].forEach((dir) => {
+        const flankGyp = new THREE.Mesh(
+          new THREE.BoxGeometry(flankW, 0.016, sTop),
+          mats.polishedCeiling
+        );
+        flankGyp.position.set(dir * (W / 2 + flankW / 2), -0.15, -sTop / 2);
+        flankGyp.receiveShadow = true;
+        roofGroup.add(flankGyp);
+      });
+
+      // 2. Structural Spruce Purlins (Gordingen) & Dormer Trimmer Beams (Raveelbalken)
+      // Heavy horizontal purlins
+      const purlinHeights = [sEave + 0.28, sRoofJunction + 0.40, sRidge - 0.25];
+      purlinHeights.forEach((sP) => {
+        const purlin = new THREE.Mesh(
+          new THREE.BoxGeometry(maquetteWidth, 0.14, 0.09),
+          mats.timberRafter
+        );
+        purlin.position.set(0, -0.075, -sP);
+        purlin.castShadow = true;
+        roofGroup.add(purlin);
+      });
+
+      // Lower Trimmer Beam (Onderraveelbalk) across sill opening
+      const botTrimmer = new THREE.Mesh(
+        new THREE.BoxGeometry(W + 0.2, 0.14, 0.09),
+        mats.timberRafter
+      );
+      botTrimmer.position.set(0, -0.075, 0);
+      botTrimmer.castShadow = true;
+      roofGroup.add(botTrimmer);
+
+      // Upper Trimmer Beam (Bovenraveelbalk) across top opening
+      const topTrimmer = new THREE.Mesh(
+        new THREE.BoxGeometry(W + 0.2, 0.14, 0.09),
+        mats.timberRafter
+      );
+      topTrimmer.position.set(0, -0.075, -sTop);
+      topTrimmer.castShadow = true;
+      roofGroup.add(topTrimmer);
+
+      // Finished Interior Upper Trimmer Casing (Aftimmering bovenraveelbalk)
+      // Seamlessly encloses the spruce trimmer beam and bridges the dormer ceiling to the sloping roof
+      const trimmerCasing = new THREE.Mesh(
+        new THREE.BoxGeometry(innerW + 0.02, 0.16, 0.024),
+        mats.polishedCeiling
+      );
+      trimmerCasing.position.set(0, -0.075, -sTop + 0.012);
+      trimmerCasing.receiveShadow = true;
+      roofGroup.add(trimmerCasing);
+
+      // Side Trimmer Rafters (Slaperbalken / Raveeldragers)
+      [-1, 1].forEach((dir) => {
+        const sideTrimmer = new THREE.Mesh(
+          new THREE.BoxGeometry(0.09, 0.14, totalSlopeLen),
+          mats.timberRafter
+        );
+        sideTrimmer.position.set(dir * (W / 2 + 0.045), -0.075, -slopeCenterS);
+        sideTrimmer.castShadow = true;
+        roofGroup.add(sideTrimmer);
+      });
+
+      // 3. Roof Deck / Insulation Board (Matches dormer cladding color)
+      [-1, 1].forEach((dir) => {
+        const pirSide = new THREE.Mesh(
+          new THREE.BoxGeometry(flankW, 0.09, totalSlopeLen),
+          mats.cladding
+        );
+        pirSide.position.set(dir * (W / 2 + flankW / 2), 0.045, -slopeCenterS);
+        pirSide.castShadow = true;
+        roofGroup.add(pirSide);
+      });
+      // Bottom strip below dormer
+      const botPirLen = -sEave;
+      const botPir = new THREE.Mesh(
+        new THREE.BoxGeometry(W, 0.09, botPirLen),
+        mats.cladding
+      );
+      botPir.position.set(0, 0.045, botPirLen / 2);
+      roofGroup.add(botPir);
+      // Top strip above dormer
+      const topPir = new THREE.Mesh(
+        new THREE.BoxGeometry(W, 0.09, topGypLen),
+        mats.cladding
+      );
+      topPir.position.set(0, 0.045, -sTop - topGypLen / 2);
+      roofGroup.add(topPir);
+
+      // Dark Charcoal Sub-Roof Waterproof Membrane (Damp-open spinvlies onderdakfolie)
+      // Protects the top surface of the PIR core beneath the battens so raw yellow foam never peeks through
+      [-1, 1].forEach((dir) => {
+        const foilSide = new THREE.Mesh(
+          new THREE.BoxGeometry(flankW, 0.003, totalSlopeLen),
+          mats.subRoofFoil
+        );
+        foilSide.position.set(dir * (W / 2 + flankW / 2), 0.091, -slopeCenterS);
+        roofGroup.add(foilSide);
+      });
+      const botFoil = new THREE.Mesh(
+        new THREE.BoxGeometry(W, 0.003, botPirLen),
+        mats.subRoofFoil
+      );
+      botFoil.position.set(0, 0.091, botPirLen / 2);
+      roofGroup.add(botFoil);
+      const topFoil = new THREE.Mesh(
+        new THREE.BoxGeometry(W, 0.003, topGypLen),
+        mats.subRoofFoil
+      );
+      topFoil.position.set(0, 0.091, -sTop - topGypLen / 2);
+      roofGroup.add(topFoil);
+
+      // 4. Timber Tile Battens (Panlatten) & 3D Ceramic S-Tiles
+      // Single unified continuous batten grid from eave to ridge:
+      // Zero step mismatch across flanks and dormer roof junction!
+      const maxK = numDormerSteps + Math.floor((sRidge - 0.04 - (sRoofJunction + 0.08)) / step);
+
+      // Flank columns on left and right, starting strictly at the cheek walls with ZERO gap:
+      const flankColsLeft = [];
+      for (let j = 0; j < numFlankCols; j++) {
+        flankColsLeft.push(-(W / 2 + tileStepX / 2 + j * tileStepX));
+      }
+      flankColsLeft.sort((a, b) => a - b); // outer verge edge inward
+
+      const flankColsRight = [];
+      for (let j = 0; j < numFlankCols; j++) {
+        flankColsRight.push(W / 2 + tileStepX / 2 + j * tileStepX);
+      }
+
+      // Center columns inside dormer opening (for front rows below sill and top rows above dormer roof):
+      const numCenterCols = Math.max(1, Math.round(W / tileStepX));
+      const centerStep = (W + tileStepX) / (numCenterCols + 1);
+      const centerCols = [];
+      for (let i = 0; i < numCenterCols; i++) {
+        centerCols.push(-(W / 2 + tileStepX / 2) + (i + 1) * centerStep);
+      }
+
+      // Full width column list for seamless coverage across entire roof:
+      const allTileCols = [...flankColsLeft, ...centerCols, ...flankColsRight];
+
+      const tileMatrices = [];
+      const dummy = new THREE.Object3D();
+
+      for (let k = -3; k <= maxK; k++) {
+        const sRow = -0.20 + k * step;
+        const isFlankOnly = (k >= 1 && k < numDormerSteps);
+
+        if (isFlankOnly) {
+          // Flank battens on left and right beside cheek walls
+          [-1, 1].forEach((dir) => {
+            const batW = flankW - 0.02;
+            const bat = new THREE.Mesh(new THREE.BoxGeometry(batW, 0.024, 0.038), mats.tileBatten);
+            bat.position.set(dir * (W / 2 + 0.02 + batW / 2), 0.102, -sRow);
+            roofGroup.add(bat);
+          });
+
+          // Flank tiles only
+          [...flankColsLeft, ...flankColsRight].forEach((tx) => {
+            dummy.position.set(tx, 0.125, -sRow);
+            dummy.rotation.set(-0.06, 0, 0);
+            dummy.updateMatrix();
+            tileMatrices.push(dummy.matrix.clone());
+          });
+        } else {
+          // Full-width batten (below dormer sill or above dormer roof)
+          const bat = new THREE.Mesh(new THREE.BoxGeometry(maquetteWidth, 0.024, 0.038), mats.tileBatten);
+          bat.position.set(0, 0.102, -sRow);
+          roofGroup.add(bat);
+
+          // Full-width tiles
+          allTileCols.forEach((tx) => {
+            dummy.position.set(tx, 0.125, -sRow);
+            dummy.rotation.set(-0.06, 0, 0);
+            dummy.updateMatrix();
+            tileMatrices.push(dummy.matrix.clone());
+          });
+        }
+      }
+
+      const instancedTiles = new THREE.InstancedMesh(
+        masterRoofTileGeo,
+        mats.ceramicTile,
+        tileMatrices.length
+      );
+      instancedTiles.castShadow = true;
+      instancedTiles.receiveShadow = true;
+      tileMatrices.forEach((mat, idx) => instancedTiles.setMatrixAt(idx, mat));
+      instancedTiles.instanceMatrix.needsUpdate = true;
+      roofGroup.add(instancedTiles);
+
+      // Anthracite Ridge Ventilation Roll (Ruiterrol / Nokvorst Afdichting)
+      const ridgeRoll = new THREE.Mesh(
+        new THREE.BoxGeometry(maquetteWidth + 0.08, 0.025, 0.26),
+        mats.subRoofFoil
+      );
+      ridgeRoll.position.set(0, 0.135, -sRidge + 0.04);
+      roofGroup.add(ridgeRoll);
+
+      // Ceramic Ridge Tiles (Nokvorsten)
+      const ridgeCount = Math.floor(maquetteWidth / 0.32);
+      const ridgeGeo = new THREE.CylinderGeometry(0.105, 0.115, 0.34, 14, 1, false, 0, Math.PI);
+      ridgeGeo.rotateZ(Math.PI / 2);
+      for (let k = 0; k < ridgeCount; k++) {
+        const rx = -maquetteWidth / 2 + (k + 0.5) * (maquetteWidth / ridgeCount);
+        const rMesh = new THREE.Mesh(ridgeGeo, mats.ceramicTile);
+        rMesh.position.set(rx, 0.148, -sRidge + 0.04);
+        rMesh.castShadow = true;
+        roofGroup.add(rMesh);
+      }
+
+      // 6. Zinc Box Gutter (Zinken Bakgoot) at Eave
+      const gutterW = maquetteWidth + 0.12;
+      const zincGutter = new THREE.Mesh(
+        new THREE.BoxGeometry(gutterW, 0.14, 0.18),
+        mats.zinc
+      );
+      zincGutter.position.set(0, 0.04, -sEave + 0.09);
+      zincGutter.castShadow = true;
+      roofGroup.add(zincGutter);
+
+      // Gutter Brackets (Gootbeugels)
+      const bracketCount = Math.floor(gutterW / 0.65);
+      for (let b = 0; b <= bracketCount; b++) {
+        const bx = -gutterW / 2 + b * (gutterW / bracketCount);
+        const bracket = new THREE.Mesh(
+          new THREE.BoxGeometry(0.02, 0.155, 0.195),
+          mats.aluTrim
+        );
+        bracket.position.set(bx, 0.04, -sEave + 0.09);
+        roofGroup.add(bracket);
+      }
+
+      // -----------------------------------------------------------------------
+      // TRIANGULAR WEDGE SIDE CHEEKS (ZIJWANGEN) VIA ExtrudeGeometry
+      // -----------------------------------------------------------------------
+      // Mathematically right-triangle wedge matching exact roof pitch theta:
+      // Zero geometry sticks out the back of the roof when viewed from inside!
+      const cheekShape = new THREE.Shape();
+      cheekShape.moveTo(0, 0);             // front bottom at sill datum (0, 0)
+      cheekShape.lineTo(0, H_cheek);       // front top at boeiboord top (0, H_cheek)
+      cheekShape.lineTo(D_cheek, H_cheek); // rear apex meeting roof slope (D_cheek, H_cheek)
+      cheekShape.lineTo(0, 0);             // hypotenuse along slope back to sill (0, 0)
+
+      const cheekGeo = new THREE.ExtrudeGeometry(cheekShape, {
+        depth: sideThick,
+        bevelEnabled: false
+      });
+      // Rotate +Math.PI / 2 so the wedge slopes backward from front sill (z0) into the roof (z0 - D)
+      cheekGeo.rotateY(Math.PI / 2);
+
+      [-1, 1].forEach((dir) => {
+        const cheekMesh = new THREE.Mesh(cheekGeo, mats.cladding);
+        const cheekX = dir > 0 ? W / 2 - sideThick : -W / 2;
+        cheekMesh.position.set(cheekX, y0, z0);
+        cheekMesh.castShadow = true;
+        cheekMesh.receiveShadow = true;
+        rootGroup.add(cheekMesh);
+
+        // Keralit Horizontal Sponning Grooves (Bounded inside the wedge)
+        if (state.claddingStyle === 'sponning') {
+          const grooveStep = 0.155;
+          const grooveCount = Math.floor(H_cheek / grooveStep);
+          for (let g = 1; g <= grooveCount; g++) {
+            const gy = g * grooveStep;
+            if (gy >= H_cheek - 0.04) continue;
+
+            // At height gy, wedge depth = gy / tanTheta
+            const gLen = gy / tanTheta;
+            const groove = new THREE.Mesh(
+              new THREE.BoxGeometry(0.008, 0.008, gLen),
+              mats.grooveShadow
+            );
+            const gx = dir > 0 ? W / 2 + 0.002 : -W / 2 - 0.002;
+            groove.position.set(gx, y0 + gy, z0 - gLen / 2);
+            rootGroup.add(groove);
+          }
+        }
+
+      });
+
+      // -----------------------------------------------------------------------
+      // POLISHED DORMER INTERIOR FINISHES (DRYWALL, CEILING, LEDS & BRAND MURAL)
+      // -----------------------------------------------------------------------
+      // 1. Interior Smooth White Drywall Lining on Side Cheeks
+      const innerCheekShape = new THREE.Shape();
+      innerCheekShape.moveTo(0, 0);
+      innerCheekShape.lineTo(0, H);
+      innerCheekShape.lineTo(D, H);
+      innerCheekShape.lineTo(0, 0);
+
+      const innerCheekGeo = new THREE.ExtrudeGeometry(innerCheekShape, {
+        depth: 0.012,
+        bevelEnabled: false
+      });
+      innerCheekGeo.rotateY(Math.PI / 2);
+
+      [-1, 1].forEach((dir) => {
+        const innerCheekMesh = new THREE.Mesh(innerCheekGeo, mats.polishedCeiling);
+        const inX = dir > 0 ? (W / 2 - sideThick - 0.012) : (-W / 2 + sideThick);
+        innerCheekMesh.position.set(inX, y0, z0);
+        innerCheekMesh.receiveShadow = true;
+        rootGroup.add(innerCheekMesh);
+      });
+
+      // 2. Official Brand Logo Icon Mural painted on BOTH interior cheek walls near windows
+      const muralW = Math.min(0.62, Math.max(0.48, D * 0.42));
+      const muralH = muralW / 2;
+      const muralY = y0 + H * 0.63; // Prominently displayed near upper windows
+      const muralZ = z0 - 0.05 - muralW / 2; // Strictly inside the cheek wall triangle
+
+      // Left inside cheek wall (facing +X into the room)
+      const wallMuralLeft = new THREE.Mesh(
+        new THREE.PlaneGeometry(muralW, muralH),
+        mats.wallMural
+      );
+      wallMuralLeft.position.set(-W / 2 + sideThick + 0.015, muralY, muralZ);
+      wallMuralLeft.rotation.y = Math.PI / 2;
+
+      // Right inside cheek wall (facing -X into the room)
+      const wallMuralRight = new THREE.Mesh(
+        new THREE.PlaneGeometry(muralW, muralH),
+        mats.wallMural
+      );
+      wallMuralRight.position.set(W / 2 - sideThick - 0.015, muralY, muralZ);
+      wallMuralRight.rotation.y = -Math.PI / 2;
+
+      rootGroup.add(wallMuralLeft, wallMuralRight);
+
+      // 3. Polished Dormer Interior Ceiling & Recessed Warm LED Spotlights
+      const dormerCeiling = new THREE.Mesh(
+        new THREE.BoxGeometry(innerW, 0.024, D + 0.02),
+        mats.polishedCeiling
+      );
+      dormerCeiling.position.set(0, y0 + H - 0.012, z0 - (D + 0.02) / 2);
+      dormerCeiling.receiveShadow = true;
+      rootGroup.add(dormerCeiling);
+
+      // Recessed Warm LED Spotlights on dormer ceiling
+      const spotCount = Math.max(2, Math.min(4, Math.floor(innerW / 0.85)));
+      for (let s = 0; s < spotCount; s++) {
+        const spotX = -innerW / 2 + (s + 0.5) * (innerW / spotCount);
+        const spotZ = z0 - D * 0.45;
+        const bezel = new THREE.Mesh(
+          new THREE.RingGeometry(0.038, 0.055, 24),
+          mats.aluTrim
+        );
+        bezel.rotation.x = Math.PI / 2;
+        bezel.position.set(spotX, y0 + H - 0.024, spotZ);
+
+        const lens = new THREE.Mesh(
+          new THREE.CircleGeometry(0.036, 24),
+          mats.ledSpotLens
+        );
+        lens.rotation.x = Math.PI / 2;
+        lens.position.set(spotX, y0 + H - 0.024, spotZ);
+        rootGroup.add(bezel, lens);
+      }
+
+      // Front Sill Apron Board (Borstwering onder kozijn) - seals beneath the window frame
+      const apronH = (ySill - y0) + 0.08;
+      const sillApron = new THREE.Mesh(
+        new RoundedBoxGeometry(W, apronH, 0.22, 3, 0.008),
+        mats.cladding
+      );
+      sillApron.position.set(0, y0 + apronH / 2 - 0.03, z0 + 0.03);
+      sillApron.castShadow = true;
+      rootGroup.add(sillApron);
+
+      // -----------------------------------------------------------------------
+      // BOEIBOORD / KADER / MONUMENTAL CORNICE + EPDM ROOF & ALUMINUM TRIM
+      // -----------------------------------------------------------------------
+      if (state.model === 'kader') {
+        const kDepth = 0.28;
+        const kThick = 0.15;
+        const topK = new THREE.Mesh(new RoundedBoxGeometry(W + 0.12, kThick, kDepth, 4, 0.015), mats.cladding);
+        topK.position.set(0, y0 + H + kThick / 2 - 0.03, z0 + 0.07);
+        topK.castShadow = true;
+
+        const botK = new THREE.Mesh(new RoundedBoxGeometry(W + 0.12, 0.11, kDepth, 4, 0.015), mats.cladding);
+        botK.position.set(0, y0 + 0.04, z0 + 0.07);
+        botK.castShadow = true;
+        rootGroup.add(topK, botK);
+
+        [-1, 1].forEach((dir) => {
+          const sideK = new THREE.Mesh(new RoundedBoxGeometry(kThick, H + 0.2, kDepth, 4, 0.015), mats.cladding);
+          sideK.position.set(dir * (W / 2 - 0.01), y0 + H / 2 + 0.03, z0 + 0.07);
+          sideK.castShadow = true;
+          rootGroup.add(sideK);
+        });
+
+        const mainRoofSlab = new THREE.Mesh(new RoundedBoxGeometry(W, roofH, D, 3, 0.012), mats.cladding);
+        mainRoofSlab.position.set(0, y0 + H + roofH / 2 - 0.04, z0 - D / 2);
+        mainRoofSlab.castShadow = true;
+        rootGroup.add(mainRoofSlab);
+      } else {
+        const overhangW = W + (state.model === 'monumentaal' ? 0.36 : 0.24);
+        const overhangD = D + 0.22;
+
+        const boei = new THREE.Mesh(
+          new RoundedBoxGeometry(overhangW, roofH, overhangD, 4, 0.014),
+          mats.cladding
+        );
+        boei.position.set(0, y0 + H + roofH / 2 - 0.02, z0 - D / 2 + 0.09);
+        boei.castShadow = true;
+        boei.receiveShadow = true;
+        rootGroup.add(boei);
+
+        // White Recessed Soffit covering full overhang depth to the window frame
+        const soffit = new THREE.Mesh(
+          new THREE.PlaneGeometry(overhangW - 0.04, 0.26),
+          mats.frame
+        );
+        soffit.rotation.x = Math.PI / 2;
+        soffit.position.set(0, y0 + H - 0.021, z0 + 0.06);
+        rootGroup.add(soffit);
+
+        // Black EPDM Roof
+        const epdm = new THREE.Mesh(
+          new THREE.BoxGeometry(overhangW - 0.06, 0.02, overhangD - 0.06),
+          mats.epdmRoof
+        );
+        epdm.position.set(0, y0 + H + roofH + 0.005, z0 - D / 2 + 0.09);
+        rootGroup.add(epdm);
+
+        // Daktrim
+        const trim = new THREE.Mesh(
+          new RoundedBoxGeometry(overhangW + 0.025, 0.048, overhangD + 0.025, 3, 0.008),
+          mats.aluTrim
+        );
+        trim.position.set(0, y0 + H + roofH - 0.01, z0 - D / 2 + 0.09);
+        rootGroup.add(trim);
+
+        if (state.model === 'monumentaal') {
+          const crown = new THREE.Mesh(
+            new RoundedBoxGeometry(overhangW + 0.1, 0.055, overhangD + 0.08, 4, 0.012),
+            mats.frame
+          );
+          crown.position.set(0, y0 + H + roofH + 0.015, z0 - D / 2 + 0.09);
+          rootGroup.add(crown);
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // VEKA WINDOW FRAMES & INTERACTIVE BAYS (SEAMLESS FIT WITHOUT GAP)
+      // -----------------------------------------------------------------------
+      const headerH = 0.095;
+      const innerH = H - (ySill - y0) - headerH;
+      const frameY = ySill + innerH / 2;
+      const frameZ = z0 - 0.03;
+      const postThick = 0.074;
+
+      // Header Beam / Lintel enclosing top of windows flush to the boeiboord
+      const headerBeam = new THREE.Mesh(
+        new RoundedBoxGeometry(innerW + 0.04, headerH, 0.14, 2, 0.006),
+        mats.cladding
+      );
+      headerBeam.position.set(0, y0 + H - headerH / 2, frameZ + 0.01);
+      headerBeam.castShadow = true;
+      rootGroup.add(headerBeam);
+
+      const hBarGeo = new RoundedBoxGeometry(innerW, postThick, 0.115, 3, 0.008);
+      const topBar = new THREE.Mesh(hBarGeo, mats.frame);
+      topBar.position.set(0, ySill + innerH - postThick / 2, frameZ);
+      topBar.castShadow = true;
+
+      const botBar = new THREE.Mesh(hBarGeo, mats.frame);
+      botBar.position.set(0, ySill + postThick / 2, frameZ);
+      botBar.castShadow = true;
+      rootGroup.add(topBar, botBar);
+
+      const bayCount = state.bayCount;
+      const bayWidth = innerW / bayCount;
+
+      for (let i = 0; i <= bayCount; i++) {
+        const postX = -innerW / 2 + i * bayWidth;
+        const vPost = new THREE.Mesh(
+          new RoundedBoxGeometry(postThick, innerH, 0.115, 3, 0.008),
+          mats.frame
+        );
+        vPost.position.set(postX, frameY, frameZ);
+        vPost.castShadow = true;
+        rootGroup.add(vPost);
+      }
+
+      function buildDoubleGlazedUnit(clearW, clearH, bayIdx) {
+        const unitGroup = new THREE.Group();
+        const glassGeo = new THREE.PlaneGeometry(clearW - 0.02, clearH - 0.02);
+        const outerGlass = new THREE.Mesh(glassGeo, mats.glass);
+        outerGlass.position.z = 0.014;
+        outerGlass.userData = { bayIndex: bayIdx };
+        interactiveBayMeshes.push(outerGlass);
+
+        const innerGlass = new THREE.Mesh(glassGeo, mats.glass);
+        innerGlass.position.z = -0.014;
+
+        unitGroup.add(outerGlass, innerGlass);
+
+        if (state.grids || state.model === 'monumentaal') {
+          const vGrid = new THREE.Mesh(new THREE.BoxGeometry(0.022, clearH - 0.02, 0.016), mats.frame);
+          const hGrid = new THREE.Mesh(new THREE.BoxGeometry(clearW - 0.02, 0.022, 0.016), mats.frame);
+          hGrid.position.y = clearH * 0.12;
+          unitGroup.add(vGrid, hGrid);
+        }
+        return unitGroup;
+      }
+
+      for (let i = 0; i < bayCount; i++) {
+        const bayType = state.bays[i] || 'vast';
+        const cx = -innerW / 2 + (i + 0.5) * bayWidth;
+        const clearW = bayWidth - postThick;
+        const clearH = innerH - postThick * 2;
+
+        if (bayType === 'blind') {
+          const blindPanel = new THREE.Mesh(
+            new RoundedBoxGeometry(clearW, clearH, 0.06, 2, 0.006),
+            mats.cladding
+          );
+          blindPanel.position.set(cx, frameY, frameZ);
+          blindPanel.userData = { bayIndex: i };
+          interactiveBayMeshes.push(blindPanel);
+          rootGroup.add(blindPanel);
+        } else {
+          if (state.vents) {
+            const vent = new THREE.Mesh(
+              new RoundedBoxGeometry(clearW, 0.065, 0.12, 2, 0.006),
+              mats.aluTrim
+            );
+            vent.position.set(cx, frameY + clearH / 2 - 0.032, frameZ + 0.008);
+            rootGroup.add(vent);
+          }
+
+          if (bayType === 'vast') {
+            const glassUnit = buildDoubleGlazedUnit(clearW, clearH, i);
+            glassUnit.position.set(cx, frameY, frameZ);
+            rootGroup.add(glassUnit);
+          } else {
+            const isLeftHinge = bayType === 'draai_links';
+            const pivotX = isLeftHinge ? cx - clearW / 2 : cx + clearW / 2;
+            const sashPivot = new THREE.Group();
+            sashPivot.position.set(pivotX, frameY, frameZ + 0.024);
+
+            const localX = isLeftHinge ? clearW / 2 : -clearW / 2;
+            const sThick = 0.058;
+
+            const topS = new THREE.Mesh(new RoundedBoxGeometry(clearW, sThick, 0.088, 3, 0.008), mats.sash);
+            topS.position.set(localX, clearH / 2 - sThick / 2, 0);
+            const botS = new THREE.Mesh(new RoundedBoxGeometry(clearW, sThick, 0.088, 3, 0.008), mats.sash);
+            botS.position.set(localX, -clearH / 2 + sThick / 2, 0);
+            const leftS = new THREE.Mesh(new RoundedBoxGeometry(sThick, clearH, 0.088, 3, 0.008), mats.sash);
+            leftS.position.set(localX - clearW / 2 + sThick / 2, 0, 0);
+            const rightS = new THREE.Mesh(new RoundedBoxGeometry(sThick, clearH, 0.088, 3, 0.008), mats.sash);
+            rightS.position.set(localX + clearW / 2 - sThick / 2, 0, 0);
+
+            const sashGlass = buildDoubleGlazedUnit(clearW - sThick * 1.9, clearH - sThick * 1.9, i);
+            sashGlass.position.set(localX, 0, 0);
+
+            const handleX = isLeftHinge ? localX + clearW / 2 - sThick / 2 : localX - clearW / 2 + sThick / 2;
+            // Interior Window Handle (Placed strictly on the interior room face of the sash)
+            const rosette = new THREE.Mesh(new RoundedBoxGeometry(0.026, 0.065, 0.016, 2, 0.004), mats.aluTrim);
+            rosette.position.set(handleX, -0.04, -0.048);
+            const grip = new THREE.Mesh(new RoundedBoxGeometry(0.018, 0.125, 0.022, 2, 0.005), mats.aluTrim);
+            grip.position.set(handleX, -0.08, -0.065);
+
+            sashPivot.add(topS, botS, leftS, rightS, sashGlass, rosette, grip);
+
+            const dirSign = isLeftHinge ? -1 : 1;
+            sashPivot.rotation.y = dirSign * state.windowOpenAngle * 0.55;
+            animatedSashPivots.push({ group: sashPivot, dirSign });
+            rootGroup.add(sashPivot);
+          }
+        }
+
+        // Roller Shutter Slats
+        if (state.shutters && state.shutterOpenPct > 0) {
+          const dropH = clearH * (state.shutterOpenPct / 100);
+          const slatCount = Math.max(2, Math.floor(dropH / 0.042));
+          for (let s = 0; s < slatCount; s++) {
+            const sy = frameY + clearH / 2 - (s + 0.5) * 0.042;
+            const slat = new THREE.Mesh(
+              new RoundedBoxGeometry(clearW - 0.01, 0.039, 0.016, 2, 0.004),
+              mats.shutterSlat
+            );
+            slat.position.set(cx, sy, frameZ + 0.058);
+            slat.castShadow = true;
+            rootGroup.add(slat);
+          }
+        }
+      }
+
+      // Optional Solar Panels
+      if (state.solar) {
+        const panelCount = Math.max(2, Math.floor(W / 1.15));
+        const pW = 1.04, pD = 1.16;
+        const totalW = panelCount * (pW + 0.06);
+        for (let p = 0; p < panelCount; p++) {
+          const px = -totalW / 2 + (p + 0.5) * (pW + 0.06);
+          const panel = new THREE.Mesh(new RoundedBoxGeometry(pW, 0.035, pD, 2, 0.005), mats.solarPanel);
+          panel.rotation.x = 0.20;
+          panel.position.set(px, y0 + H + roofH + 0.12, z0 - D / 2);
+          panel.castShadow = true;
+          rootGroup.add(panel);
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // STAGE WARM LIFESTYLE INTERIOR (OAK TABLE, BOOK & FINE SCULPTED VASE)
+      // -----------------------------------------------------------------------
+      const lifestyleGroup = new THREE.Group();
+
+      // 1. Scandinavian Oak Dining Table (Centered in room)
+      const tableGroup = new THREE.Group();
+      tableGroup.position.set(0, yFloor, z0 - 0.76);
+
+      const tableTop = new THREE.Mesh(
+        new RoundedBoxGeometry(1.35, 0.035, 0.72, 3, 0.008),
+        mats.tableOak
+      );
+      tableTop.position.set(0, 0.72, 0);
+      tableTop.castShadow = true;
+      tableTop.receiveShadow = true;
+      tableGroup.add(tableTop);
+
+      // Table legs with tapered angle & brass ferrule caps
+      const legGeo = new THREE.CylinderGeometry(0.018, 0.013, 0.70, 16);
+      const capGeo = new THREE.CylinderGeometry(0.014, 0.013, 0.045, 16);
+      const legPositions = [
+        [-0.56, -0.28], [0.56, -0.28], [-0.56, 0.28], [0.56, 0.28]
+      ];
+      legPositions.forEach(([lx, lz]) => {
+        const leg = new THREE.Mesh(legGeo, mats.tableOak);
+        leg.position.set(lx, 0.35, lz);
+        leg.rotation.z = lx > 0 ? -0.06 : 0.06;
+        leg.rotation.x = lz > 0 ? 0.06 : -0.06;
+        leg.castShadow = true;
+
+        const cap = new THREE.Mesh(capGeo, mats.tableLegBrass);
+        cap.position.set(lx, 0.025, lz);
+        cap.rotation.copy(leg.rotation);
+        tableGroup.add(leg, cap);
+      });
+      lifestyleGroup.add(tableGroup);
+
+      // 2. Open Hardcover Architectural Lookbook with Brand Texture & Paper Depth
+      const bookGroup = new THREE.Group();
+      bookGroup.position.set(0.12, yFloor + 0.738, z0 - 0.72);
+      bookGroup.rotation.y = -0.15;
+
+      // Hardcover outer casing with curved central spine
+      const spine = new THREE.Mesh(
+        new RoundedBoxGeometry(0.024, 0.007, 0.255, 2, 0.002),
+        mats.bookCover
+      );
+      spine.position.set(0, 0.0035, 0);
+      spine.castShadow = true;
+
+      const leftWing = new THREE.Mesh(
+        new RoundedBoxGeometry(0.172, 0.006, 0.252, 2, 0.002),
+        mats.bookCover
+      );
+      leftWing.position.set(-0.092, 0.003, 0);
+      leftWing.castShadow = true;
+
+      const rightWing = new THREE.Mesh(
+        new RoundedBoxGeometry(0.172, 0.006, 0.252, 2, 0.002),
+        mats.bookCover
+      );
+      rightWing.position.set(0.092, 0.003, 0);
+      rightWing.castShadow = true;
+
+      // Real Paper Block (Ivory Page Edges providing authentic book volume)
+      const leftBlock = new THREE.Mesh(
+        new RoundedBoxGeometry(0.160, 0.012, 0.238, 2, 0.002),
+        mats.paperEdge
+      );
+      leftBlock.position.set(-0.088, 0.009, 0);
+      leftBlock.castShadow = true;
+
+      const rightBlock = new THREE.Mesh(
+        new RoundedBoxGeometry(0.160, 0.012, 0.238, 2, 0.002),
+        mats.paperEdge
+      );
+      rightBlock.position.set(0.088, 0.009, 0);
+      rightBlock.castShadow = true;
+
+      // Beautiful Curved Open Pages (Gently arching upward from spine fold)
+      function createOpenPageGeo(isLeft) {
+        const w = 0.160;
+        const h = 0.238;
+        const geo = new THREE.PlaneGeometry(w, h, 16, 2);
+        const pos = geo.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          const x = pos.getX(i);
+          const dist = isLeft ? (w / 2 - x) / w : (x + w / 2) / w;
+          const arch = Math.sin(Math.min(1, dist * 1.4) * Math.PI) * 0.0045;
+          pos.setZ(i, pos.getZ(i) + arch);
+        }
+        geo.computeVertexNormals();
+        return geo;
+      }
+
+      const leftPageGeo = createOpenPageGeo(true);
+      const leftPage = new THREE.Mesh(leftPageGeo, mats.bookPages);
+      leftPage.rotation.x = -Math.PI / 2;
+      leftPage.position.set(-0.088, 0.015, 0);
+
+      const rightPageGeo = createOpenPageGeo(false);
+      const rightPage = new THREE.Mesh(rightPageGeo, mats.bookPages);
+      rightPage.rotation.x = -Math.PI / 2;
+      rightPage.position.set(0.088, 0.015, 0);
+
+      // Adjust UV mapping for left and right pages
+      const leftUvs = leftPageGeo.attributes.uv;
+      for (let u = 0; u < leftUvs.count; u++) leftUvs.setX(u, leftUvs.getX(u) * 0.5);
+      leftUvs.needsUpdate = true;
+
+      const rightUvs = rightPageGeo.attributes.uv;
+      for (let u = 0; u < rightUvs.count; u++) rightUvs.setX(u, 0.5 + rightUvs.getX(u) * 0.5);
+      rightUvs.needsUpdate = true;
+
+      // Silk Ribbon Bookmark draping across the open page
+      const ribbonCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, 0.016, -0.12),
+        new THREE.Vector3(0.025, 0.020, -0.04),
+        new THREE.Vector3(0.065, 0.019, 0.04),
+        new THREE.Vector3(0.105, 0.016, 0.11),
+        new THREE.Vector3(0.125, 0.007, 0.14)
+      ]);
+      const ribbonGeo = new THREE.TubeGeometry(ribbonCurve, 16, 0.0025, 6, false);
+      const ribbon = new THREE.Mesh(ribbonGeo, mats.silkRibbon);
+
+      bookGroup.add(spine, leftWing, rightWing, leftBlock, rightBlock, leftPage, rightPage, ribbon);
+      lifestyleGroup.add(bookGroup);
+
+      // 3. Fine Sculpted Designer Ceramic Vase with Eucalyptus & Delicate Blossoms
+      const vaseGroup = new THREE.Group();
+      vaseGroup.position.set(-0.36, yFloor + 0.738, z0 - 0.72);
+
+      // Gracefully contoured vase profile (weighted base -> soft teardrop belly -> slender neck -> delicate flared lip)
+      const vasePoints = [];
+      const vaseProfile = [
+        [0.000, 0.000],  // bottom center
+        [0.034, 0.000],  // base foot
+        [0.036, 0.015],
+        [0.048, 0.045],  // belly expansion
+        [0.054, 0.080],  // widest belly
+        [0.051, 0.115],  // gentle waist
+        [0.038, 0.155],  // taper inward
+        [0.026, 0.190],  // slender neck
+        [0.024, 0.220],  // neck throat
+        [0.029, 0.242],  // subtle flared rim
+        [0.024, 0.245],  // inner lip
+        [0.020, 0.235]   // inner neck
+      ];
+      vaseProfile.forEach(([r, y]) => vasePoints.push(new THREE.Vector2(r, y)));
+      const vaseGeo = new THREE.LatheGeometry(vasePoints, 32);
+
+      const vase = new THREE.Mesh(vaseGeo, mats.ceramicVase);
+      vase.castShadow = true;
+      vase.receiveShadow = true;
+      vaseGroup.add(vase);
+
+      // Fine Botanical Arrangement (Delicate Curved Stems, Eucalyptus Coins & Soft Blossoms)
+      const stemData = [
+        { rotZ: -0.16, rotX: 0.06, len: 0.38, rotY: 0.2 },
+        { rotZ: 0.05, rotX: -0.12, len: 0.44, rotY: 1.6 },
+        { rotZ: 0.18, rotX: 0.08, len: 0.36, rotY: 3.1 }
+      ];
+
+      stemData.forEach((sd, sIdx) => {
+        const stemBranch = new THREE.Group();
+        stemBranch.position.set(0, 0.21, 0); // emerges from neck
+        stemBranch.rotation.set(sd.rotX, sd.rotY, sd.rotZ);
+
+        // Slender tapered twig
+        const twig = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.002, 0.0035, sd.len, 10),
+          mats.stemGreen
+        );
+        twig.position.y = sd.len / 2;
+        twig.castShadow = true;
+        stemBranch.add(twig);
+
+        // Refined Eucalyptus Discs along the stem
+        const leafCount = 5;
+        for (let l = 1; l <= leafCount; l++) {
+          const ly = 0.08 + l * (sd.len * 0.75 / leafCount);
+          const leafDisc = new THREE.Mesh(
+            new THREE.CircleGeometry(0.016 + (l % 2) * 0.004, 16),
+            mats.eucalyptusLeaf || mats.stemGreen
+          );
+          leafDisc.rotation.set(0.4 * (l % 2 === 0 ? 1 : -1), l * 1.3, 0.3);
+          leafDisc.position.set((l % 2 === 0 ? 0.014 : -0.014), ly, 0.005);
+          stemBranch.add(leafDisc);
+        }
+
+        // Delicate Petaled Flower Blossom at stem tips
+        const blossom = new THREE.Group();
+        blossom.position.set(0, sd.len + 0.008, 0);
+
+        // Core bud
+        const bud = new THREE.Mesh(
+          new THREE.SphereGeometry(0.006, 12, 12),
+          mats.flowerPeach
+        );
+        blossom.add(bud);
+
+        // 5 delicate rounded petals
+        const petalGeo = new THREE.CircleGeometry(0.012, 12);
+        for (let p = 0; p < 5; p++) {
+          const petal = new THREE.Mesh(petalGeo, mats.flowerPeach);
+          const pAng = (p / 5) * Math.PI * 2;
+          petal.position.set(Math.cos(pAng) * 0.011, 0.002, Math.sin(pAng) * 0.011);
+          petal.rotation.x = -Math.PI / 2 + 0.35;
+          petal.rotation.y = pAng;
+          blossom.add(petal);
+        }
+        stemBranch.add(blossom);
+        vaseGroup.add(stemBranch);
+      });
+      lifestyleGroup.add(vaseGroup);
+
+      // 5. Fine Sculpted Porcelain Teacup, Saucer & Silver Spoon
+      const cupGroup = new THREE.Group();
+      cupGroup.position.set(0.42, yFloor + 0.738, z0 - 0.68);
+
+      // Fine Saucer (Gracefully contoured porcelain plate with foot ring & concave well)
+      const saucerPoints = [];
+      const saucerProfile = [
+        [0.000, 0.000],  // center bottom
+        [0.036, 0.000],  // foot ring base
+        [0.038, 0.003],  // foot ring outer
+        [0.040, 0.005],  // well bottom
+        [0.052, 0.007],  // shallow well slope
+        [0.068, 0.015],  // flared rim upward
+        [0.070, 0.017],  // rounded outer lip
+        [0.067, 0.015],  // top rim
+        [0.050, 0.006],  // inner well
+        [0.000, 0.004]   // inner center
+      ];
+      saucerProfile.forEach(([r, y]) => saucerPoints.push(new THREE.Vector2(r, y)));
+      const saucerGeo = new THREE.LatheGeometry(saucerPoints, 32);
+      const saucer = new THREE.Mesh(saucerGeo, mats.porcelain);
+      saucer.castShadow = true;
+      saucer.receiveShadow = true;
+
+      // Fine Teacup (Elegant flared porcelain cup with rounded lip & inner hollow)
+      const cupPoints = [];
+      const cupProfile = [
+        [0.000, 0.005],  // bottom center
+        [0.020, 0.005],  // base foot ring
+        [0.022, 0.009],
+        [0.027, 0.020],  // lower body
+        [0.035, 0.040],  // expanding waist
+        [0.042, 0.062],  // graceful flared lip
+        [0.040, 0.064],  // rounded lip top
+        [0.038, 0.062],  // inner lip
+        [0.032, 0.040],  // inner wall
+        [0.023, 0.020],  // inner slope
+        [0.016, 0.012],  // inner bottom
+        [0.000, 0.012]   // inner bottom center
+      ];
+      cupProfile.forEach(([r, y]) => cupPoints.push(new THREE.Vector2(r, y)));
+      const cupGeo = new THREE.LatheGeometry(cupPoints, 32);
+      const cup = new THREE.Mesh(cupGeo, mats.porcelain);
+      cup.castShadow = true;
+      cup.receiveShadow = true;
+
+      // Rich Amber Tea / Coffee Surface with subtle gloss
+      const coffee = new THREE.Mesh(
+        new THREE.CircleGeometry(0.037, 24),
+        mats.coffeeLiquid
+      );
+      coffee.rotation.x = -Math.PI / 2;
+      coffee.position.y = 0.052;
+
+      // Delicate Ergonomic Porcelain Handle
+      const cupHandle = new THREE.Mesh(
+        new THREE.TorusGeometry(0.016, 0.0035, 12, 24, Math.PI * 1.15),
+        mats.porcelain
+      );
+      cupHandle.rotation.set(0, Math.PI / 2, -0.15);
+      cupHandle.position.set(0.040, 0.038, 0);
+      cupHandle.castShadow = true;
+
+      // Elegant Silver Teaspoon resting on saucer
+      const spoonGroup = new THREE.Group();
+      spoonGroup.position.set(0.045, 0.009, 0.032);
+      spoonGroup.rotation.set(0.08, -0.65, 0.05);
+
+      const spoonHandle = new THREE.Mesh(
+        new RoundedBoxGeometry(0.006, 0.002, 0.085, 2, 0.001),
+        mats.aluTrim
+      );
+      spoonHandle.position.z = 0.035;
+
+      const spoonBowl = new THREE.Mesh(
+        new THREE.SphereGeometry(0.011, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2),
+        mats.aluTrim
+      );
+      spoonBowl.scale.set(1.0, 0.35, 1.4);
+      spoonBowl.position.z = -0.015;
+
+      spoonGroup.add(spoonHandle, spoonBowl);
+      cupGroup.add(saucer, cup, coffee, cupHandle, spoonGroup);
+      lifestyleGroup.add(cupGroup);
+
+      // 6. Scandinavian Oak Dining / Study Chairs tucked at the table
+      function createScandinavianChair(cx, cz, rotY) {
+        const chair = new THREE.Group();
+        chair.position.set(cx, yFloor, cz);
+        chair.rotation.y = rotY;
+
+        // Oak Chair Seat
+        const seat = new THREE.Mesh(
+          new RoundedBoxGeometry(0.42, 0.024, 0.40, 2, 0.006),
+          mats.tableOak
+        );
+        seat.position.set(0, 0.44, 0);
+        seat.castShadow = true;
+        seat.receiveShadow = true;
+
+        // Upholstered Seat Cushion Pad
+        const cushion = new THREE.Mesh(
+          new RoundedBoxGeometry(0.38, 0.018, 0.36, 2, 0.005),
+          mats.rug
+        );
+        cushion.position.set(0, 0.455, 0);
+        cushion.receiveShadow = true;
+        chair.add(seat, cushion);
+
+        // 4 Tapered Oak Legs with Brass Caps
+        const cLegGeo = new THREE.CylinderGeometry(0.013, 0.009, 0.44, 12);
+        const cCapGeo = new THREE.CylinderGeometry(0.011, 0.009, 0.035, 12);
+        const cLegPos = [
+          [-0.16, -0.15], [0.16, -0.15], [-0.16, 0.15], [0.16, 0.15]
+        ];
+        cLegPos.forEach(([lx, lz]) => {
+          const leg = new THREE.Mesh(cLegGeo, mats.tableOak);
+          leg.position.set(lx, 0.22, lz);
+          leg.rotation.z = lx > 0 ? -0.05 : 0.05;
+          leg.rotation.x = lz > 0 ? 0.05 : -0.05;
+          leg.castShadow = true;
+
+          const cap = new THREE.Mesh(cCapGeo, mats.tableLegBrass);
+          cap.position.set(lx, 0.018, lz);
+          cap.rotation.copy(leg.rotation);
+          chair.add(leg, cap);
+        });
+
+        // Backrest Upright Spindles
+        const postGeo = new THREE.CylinderGeometry(0.011, 0.011, 0.36, 12);
+        [-0.15, 0.15].forEach(px => {
+          const post = new THREE.Mesh(postGeo, mats.tableOak);
+          post.position.set(px, 0.61, -0.16);
+          post.rotation.x = -0.08;
+          post.castShadow = true;
+          chair.add(post);
+        });
+
+        // Ergonomic Curved Oak Backrest Rail
+        const backRail = new THREE.Mesh(
+          new RoundedBoxGeometry(0.40, 0.085, 0.022, 2, 0.006),
+          mats.tableOak
+        );
+        backRail.position.set(0, 0.76, -0.18);
+        backRail.rotation.x = -0.08;
+        backRail.castShadow = true;
+        chair.add(backRail);
+
+        return chair;
+      }
+
+      // Exactly 1 Scandinavian oak chair centered at the table facing the window
+      const chair = createScandinavianChair(0, z0 - 0.76 - 0.38, 0.0);
+      lifestyleGroup.add(chair);
+
+      rootGroup.add(lifestyleGroup);
+
+      requestRender();
+    }
+
+    // =========================================================================
+    // 6. CAMERA FRUSTUM & VIEW OFFSET CONTROLLER
+    // =========================================================================
+    // Centers the 3D model in the unobstructed open viewport when the 370px
+    // card is open on desktop, and centers in full screen when collapsed.
+    function updateCameraFrustum() {
+      const parent = canvas.parentElement;
+      const W = parent.clientWidth;
+      const H = parent.clientHeight;
+      const isDesktop = window.innerWidth >= 1024;
+
+      if (isDesktop && !state.panelCollapsed) {
+        // Shift frustum by 370 / 2 = 185px to center in unobstructed left area
+        camera.setViewOffset(W, H, 185, 0, W, H);
+      } else {
+        camera.clearViewOffset();
+      }
+
+      camera.aspect = W / H;
+      camera.updateProjectionMatrix();
+      renderer.setSize(W, H, false);
+      requestRender();
+    }
+
+    function toggleConfigPanel(collapse) {
+      state.panelCollapsed = collapse !== undefined ? collapse : !state.panelCollapsed;
+      const panel = document.getElementById('config-panel');
+      const reopenBtn = document.getElementById('btn-reopen-config');
+
+      if (state.panelCollapsed) {
+        panel.classList.add('lg:translate-x-[calc(100%+24px)]', 'lg:pointer-events-none', 'lg:opacity-0');
+        reopenBtn.classList.remove('lg:hidden');
+        reopenBtn.classList.add('lg:flex');
+      } else {
+        panel.classList.remove('lg:translate-x-[calc(100%+24px)]', 'lg:pointer-events-none', 'lg:opacity-0');
+        reopenBtn.classList.add('lg:hidden');
+        reopenBtn.classList.remove('lg:flex');
+      }
+      updateCameraFrustum();
+    }
+
+    document.getElementById('btn-focus-3d').onclick = () => toggleConfigPanel(true);
+    document.getElementById('btn-reopen-config').onclick = () => toggleConfigPanel(false);
+
+    // =========================================================================
+    // 7. ON-DEMAND RENDER LOOP & DIMENSION PROJECTION
+    // =========================================================================
+    let renderRequested = false;
+
+    function requestRender() {
+      if (!renderRequested) {
+        renderRequested = true;
+        requestAnimationFrame(renderFrame);
+      }
+    }
+
+    function updateDimsButtonUI() {
+      const btn = document.getElementById('btn-toggle-dims');
+      if (!btn) return;
+      if (state.showDimensions) {
+        btn.classList.add('bg-orange-100', 'text-brand-orange', 'font-bold', 'ring-1', 'ring-orange-300');
+        btn.classList.remove('opacity-60', 'text-slate-500');
+        btn.setAttribute('aria-pressed', 'true');
+      } else {
+        btn.classList.remove('bg-orange-100', 'font-bold', 'ring-1', 'ring-orange-300');
+        btn.classList.add('opacity-60', 'text-slate-500');
+        btn.setAttribute('aria-pressed', 'false');
+      }
+    }
+
+    function updateDimensionOverlay() {
+      const container = document.getElementById('dim-overlay-container');
+      if (!container) return;
+      if (!state.showDimensions) {
+        container.style.display = 'none';
+        return;
+      }
+      container.style.display = 'block';
+
+      const W = state.widthCm / 100;
+      const H = state.heightCm / 100;
+      const rect = canvas.getBoundingClientRect();
+
+      const wPos = new THREE.Vector3(0, -0.06, 0.98).project(camera);
+      const wTag = document.getElementById('dim-width-tag');
+      if (wTag) {
+        wTag.style.left = `${(wPos.x * 0.5 + 0.5) * rect.width}px`;
+        wTag.style.top = `${(-wPos.y * 0.5 + 0.5) * rect.height}px`;
+        document.getElementById('dim-width-text').textContent = `${state.widthCm} cm breed`;
+      }
+
+      const hPos = new THREE.Vector3(W / 2 + 0.28, H / 2, 0.82).project(camera);
+      const hTag = document.getElementById('dim-height-tag');
+      if (hTag) {
+        hTag.style.left = `${(hPos.x * 0.5 + 0.5) * rect.width}px`;
+        hTag.style.top = `${(-hPos.y * 0.5 + 0.5) * rect.height}px`;
+        document.getElementById('dim-height-text').textContent = `${state.heightCm} cm hoog`;
+      }
+    }
+
+    function renderFrame() {
+      renderRequested = false;
+      const dampingActive = controls.update();
+
+      const targetAngle = state.windowsOpen ? 1 : 0;
+      let animActive = false;
+      if (Math.abs(state.windowOpenAngle - targetAngle) > 0.005) {
+        state.windowOpenAngle += (targetAngle - state.windowOpenAngle) * 0.14;
+        animatedSashPivots.forEach(({ group, dirSign }) => {
+          group.rotation.y = dirSign * state.windowOpenAngle * 0.55;
+        });
+        animActive = true;
+      }
+
+      renderer.render(scene, camera);
+      updateDimensionOverlay();
+
+      if (dampingActive || animActive) {
+        requestRender();
+      }
+    }
+
+    controls.addEventListener('change', requestRender);
+    window.addEventListener('resize', updateCameraFrustum);
+
+    // =========================================================================
+    // 8. DIRECT 3D WINDOW CLICK RAYCASTING
+    // =========================================================================
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let downPos = { x: 0, y: 0 };
+    const tooltip = document.getElementById('raycast-tooltip');
+
+    canvas.addEventListener('pointerdown', (e) => {
+      downPos = { x: e.clientX, y: e.clientY };
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (window.innerWidth < 1024) return;
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(interactiveBayMeshes, false);
+
+      if (hits.length > 0) {
+        const idx = hits[0].object.userData.bayIndex;
+        tooltip.textContent = `Vak ${idx + 1}: Klik om raamtype te wisselen`;
+        tooltip.style.left = `${e.clientX + 14}px`;
+        tooltip.style.top = `${e.clientY + 14}px`;
+        tooltip.classList.remove('hidden');
+      } else {
+        tooltip.classList.add('hidden');
+      }
+    });
+
+    canvas.addEventListener('pointerup', (e) => {
+      if (Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) > 5) return;
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(interactiveBayMeshes, false);
+
+      if (hits.length > 0) {
+        const idx = hits[0].object.userData.bayIndex;
+        const cycleOrder = ['vast', 'draai_links', 'draai_rechts', 'blind'];
+        const curr = state.bays[idx] || 'vast';
+        state.bays[idx] = cycleOrder[(cycleOrder.indexOf(curr) + 1) % cycleOrder.length];
+        renderBayEditor();
+        rebuildDormerGeometry();
+        updatePricingAndBadges();
+      }
+    });
+
+    // =========================================================================
+    // 9. PRICING & CONVERSION CALCULATOR
+    // =========================================================================
+    function updatePricingAndBadges() {
+      const wM = state.widthCm / 100;
+      let base = 8500;
+      if (wM <= 4) base = 8500 + (wM - 3) * 500;
+      else if (wM <= 5) base = 9000 + (wM - 4) * 1000;
+      else if (wM <= 6) base = 10000 + (wM - 5) * 2000;
+      else base = 12000 + (wM - 6) * 1000;
+
+      const lines = [
+        { label: `Basis dakkapel (${state.widthCm}x${state.heightCm} cm) incl. montage`, amount: Math.round(base) }
+      ];
+      let total = base;
+
+      if (state.heightCm > 175) {
+        const hCost = Math.round(((state.heightCm - 175) / 5) * 140);
+        total += hCost;
+        lines.push({ label: `Meerhoogte (${state.heightCm} cm)`, amount: hCost });
+      }
+
+      if (state.model === 'kader') { total += 650; lines.push({ label: 'Architectonisch Kader Model', amount: 650 }); }
+      if (state.model === 'monumentaal') { total += 950; lines.push({ label: 'Jaren 20 / Monumentale uitvoering', amount: 950 }); }
+      if (state.model === 'verlegde_nok') { total += 3200; lines.push({ label: 'Verlegde Nok constructie', amount: 3200 }); }
+
+      if (state.tier === 'luxe') {
+        total += 1950;
+        lines.push({ label: 'Luxe Triple (Ug=0.7 & Gyproc binnenafwerking)', amount: 1950 });
+      }
+      if (state.claddingStyle === 'sponning') {
+        total += 350;
+        lines.push({ label: 'Keralit geprofileerde rabatdelen', amount: 350 });
+      }
+
+      const tiltCount = state.bays.filter((b) => b.startsWith('draai')).length;
+      if (tiltCount > 0) {
+        const tCost = tiltCount * 185;
+        total += tCost;
+        lines.push({ label: `${tiltCount}x Draai-kiepraam incl. beslag & kierstand`, amount: tCost });
+      }
+
+      if (state.shutters) {
+        const sCost = 890 + (state.bayCount - 2) * 160;
+        total += sCost;
+        lines.push({ label: 'Somfy IO geïntegreerde rolluiken', amount: sCost });
+      }
+      if (state.solar) { total += 1150; lines.push({ label: 'All-Black 430Wp zonnepanelen', amount: 1150 }); }
+      if (state.grids) { total += 380; lines.push({ label: 'Klassieke roedeverdeling in het glas', amount: 380 }); }
+      if (state.vents) { total += 320; lines.push({ label: 'Duco ventilatieroosters & inzethorren', amount: 320 }); }
+
+      if (state.leadtime === 'rush') {
+        total += 750;
+        lines.push({ label: 'Spoedplaatsing binnen 14 dagen', amount: 750 });
+      } else if (state.leadtime.startsWith('early_')) {
+        const pct = Number(state.leadtime.split('_')[1]);
+        const disc = -Math.round(total * (pct / 100));
+        total += disc;
+        lines.push({ label: `Vroegboekkorting (${pct}%)`, amount: disc });
+      }
+
+      if (state.neighborDiscount) {
+        total -= 450;
+        lines.push({ label: 'Burenkorting (gedeelde telekraan)', amount: -450 });
+      }
+
+      lines.push({ label: 'Telekraan, transport & 15 jaar fabrieksgarantie', amount: 0, text: 'Inbegrepen' });
+
+      state.calculatedPrice = Math.round(total / 10) * 10;
+
+      const formatted = '€ ' + state.calculatedPrice.toLocaleString('nl-NL');
+      document.getElementById('live-price').textContent = formatted;
+      document.getElementById('reopen-badge-price').textContent = formatted;
+
+      const monthly = Math.round(state.calculatedPrice * 0.0159);
+      document.getElementById('monthly-price').textContent = `of € ${monthly} / mnd`;
+
+      document.getElementById('breakdown-lines').innerHTML = lines.map((item) => `
+        <div class="flex justify-between py-0.5">
+          <span>${item.label}</span>
+          <span class="font-semibold ${item.amount < 0 ? 'text-emerald-600' : 'text-slate-900'}">
+            ${item.text ? item.text : (item.amount < 0 ? '- € ' + Math.abs(item.amount).toLocaleString('nl-NL') : '€ ' + item.amount.toLocaleString('nl-NL'))}
+          </span>
+        </div>
+      `).join('');
+
+      const needsPermit = state.position === 'voorzijde' || state.model === 'verlegde_nok' || state.model === 'monumentaal';
+      const pText = needsPermit ? 'Vergunning vereist (Regelen wij)' : 'Vergunningsvrij (Achterzijde)';
+      const dotColor = needsPermit ? 'w-2 h-2 rounded-full bg-amber-400 shrink-0' : 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
+
+      document.getElementById('desktop-permit-text').textContent = pText;
+      document.getElementById('desktop-permit-dot').className = dotColor;
+      document.getElementById('mobile-permit-text').textContent = pText;
+      document.getElementById('mobile-permit-dot').className = dotColor;
+
+      const spaceGain = `+${(wM * (state.model === 'verlegde_nok' ? 2.65 : 1.85)).toFixed(1)} m²`;
+      document.getElementById('desktop-space-val').textContent = spaceGain;
+      document.getElementById('mobile-space-val').textContent = spaceGain;
+    }
+
+    // =========================================================================
+    // 10. BLUEPRINT BAY EDITOR
+    // =========================================================================
+    function getWindowBlueprintSVG(type) {
+      if (type === 'vast') {
+        return `<svg class="w-8 h-8 text-brand-navy shrink-0" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="4" y="4" width="32" height="32" rx="2" fill="#f8fafc"/>
+          <line x1="14" y1="26" x2="26" y2="14" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="18" y1="26" x2="26" y2="18" stroke="#94a3b8" stroke-width="1.5"/>
+        </svg>`;
+      }
+      if (type === 'draai_links') {
+        return `<svg class="w-8 h-8 text-brand-orange shrink-0" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="4" y="4" width="32" height="32" rx="2" fill="#fff7ed"/>
+          <polyline points="6,6 34,20 6,34" stroke-dasharray="2.5 2" stroke-width="1.5"/>
+          <polyline points="6,34 20,6 34,34" stroke-dasharray="2.5 2" stroke-width="1.5"/>
+          <rect x="31" y="18" width="2" height="5" fill="currentColor"/>
+        </svg>`;
+      }
+      if (type === 'draai_rechts') {
+        return `<svg class="w-8 h-8 text-brand-orange shrink-0" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="4" y="4" width="32" height="32" rx="2" fill="#fff7ed"/>
+          <polyline points="34,6 6,20 34,34" stroke-dasharray="2.5 2" stroke-width="1.5"/>
+          <polyline points="6,34 20,6 34,34" stroke-dasharray="2.5 2" stroke-width="1.5"/>
+          <rect x="7" y="18" width="2" height="5" fill="currentColor"/>
+        </svg>`;
+      }
+      return `<svg class="w-8 h-8 text-slate-500 shrink-0" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="4" y="4" width="32" height="32" rx="2" fill="#e2e8f0"/>
+        <line x1="6" y1="6" x2="34" y2="34" stroke="#94a3b8" stroke-width="1.2"/>
+        <line x1="34" y1="6" x2="6" y2="34" stroke="#94a3b8" stroke-width="1.2"/>
+      </svg>`;
+    }
+
+    function renderBayEditor() {
+      const wM = state.widthCm / 100;
+      const minBays = Math.max(2, Math.floor(wM - 1));
+      const maxBays = Math.min(6, Math.ceil(wM + 1));
+
+      if (state.bayCount < minBays) state.bayCount = minBays;
+      if (state.bayCount > maxBays) state.bayCount = maxBays;
+
+      while (state.bays.length < state.bayCount) state.bays.push('vast');
+      state.bays.length = state.bayCount;
+
+      const countContainer = document.getElementById('bay-count-btns');
+      countContainer.innerHTML = '';
+      for (let c = minBays; c <= maxBays; c++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = `${c}v`;
+        btn.className = c === state.bayCount
+          ? 'px-2 py-0.5 rounded-md bg-brand-navy text-white text-xs font-bold'
+          : 'px-2 py-0.5 rounded-md bg-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-300';
+        btn.onclick = () => {
+          state.bayCount = c;
+          renderBayEditor();
+          rebuildDormerGeometry();
+          updatePricingAndBadges();
+        };
+        countContainer.appendChild(btn);
+      }
+
+      const editor = document.getElementById('bays-editor');
+      editor.innerHTML = '';
+      const cycleOrder = ['vast', 'draai_links', 'draai_rechts', 'blind'];
+      const labels = {
+        vast: 'Vast Glas',
+        draai_links: 'Draai-kiep (L)',
+        draai_rechts: 'Draai-kiep (R)',
+        blind: 'Blind'
+      };
+
+      state.bays.forEach((type, idx) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'p-2 rounded-xl border border-slate-200 hover:border-brand-orange bg-white text-left transition flex items-center gap-2 shadow-xs';
+        card.innerHTML = `
+          ${getWindowBlueprintSVG(type)}
+          <div class="min-w-0">
+            <div class="text-[9px] font-bold uppercase text-slate-400">Vak ${idx + 1}</div>
+            <div class="text-xs font-bold text-brand-navy truncate">${labels[type]}</div>
+          </div>
+        `;
+        card.onclick = () => {
+          state.bays[idx] = cycleOrder[(cycleOrder.indexOf(type) + 1) % cycleOrder.length];
+          renderBayEditor();
+          rebuildDormerGeometry();
+          updatePricingAndBadges();
+        };
+        editor.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 11. STEP CONTROLLER & EVENT BINDINGS
+    // =========================================================================
+    function setStep(stepNum) {
+      state.step = Math.max(1, Math.min(5, stepNum));
+      document.querySelectorAll('.step-panel').forEach((el, idx) => {
+        el.classList.toggle('hidden', idx + 1 !== state.step);
+      });
+      document.querySelectorAll('.step-tab').forEach((btn) => {
+        const s = Number(btn.dataset.step);
+        const active = s === state.step;
+        btn.className = active
+          ? 'step-tab py-2 border-b-2 border-brand-orange text-brand-navy bg-white flex flex-col items-center gap-0.5 transition'
+          : 'step-tab py-2 border-b-2 border-transparent hover:text-slate-800 flex flex-col items-center gap-0.5 transition';
+      });
+      document.getElementById('btn-prev-step').classList.toggle('hidden', state.step === 1);
+      document.getElementById('btn-next-step').classList.toggle('hidden', state.step === 5);
+
+      if (state.step === 5) captureSnapshotPreview();
+    }
+
+    document.querySelectorAll('.step-tab').forEach((btn) => {
+      btn.onclick = () => setStep(Number(btn.dataset.step));
+    });
+    document.getElementById('btn-prev-step').onclick = () => setStep(state.step - 1);
+    document.getElementById('btn-next-step').onclick = () => setStep(state.step + 1);
+
+    // Mobile Expand Toggle
+    const viewportWrapper = document.getElementById('viewport-wrapper');
+    document.getElementById('btn-mobile-expand').onclick = () => {
+      state.mobileExpanded = !state.mobileExpanded;
+      if (state.mobileExpanded) {
+        viewportWrapper.classList.remove('h-[40dvh]', 'sm:h-[46dvh]');
+        viewportWrapper.classList.add('h-[68dvh]');
+        document.getElementById('expand-label').textContent = 'Klein 3D';
+      } else {
+        viewportWrapper.classList.add('h-[40dvh]', 'sm:h-[46dvh]');
+        viewportWrapper.classList.remove('h-[68dvh]');
+        document.getElementById('expand-label').textContent = 'Groot 3D';
+      }
+      setTimeout(updateCameraFrustum, 310);
+    };
+
+    // Breakdown Toggle
+    const drawer = document.getElementById('price-breakdown-drawer');
+    document.getElementById('btn-toggle-breakdown').onclick = () => drawer.classList.toggle('hidden');
+    document.getElementById('btn-close-breakdown').onclick = () => drawer.classList.add('hidden');
+
+    // Step 1 Bindings
+    document.querySelectorAll('.model-card').forEach((btn) => {
+      btn.onclick = () => {
+        state.model = btn.dataset.model;
+        document.querySelectorAll('.model-card').forEach((b) => {
+          b.className = b === btn
+            ? 'model-card text-left p-2 rounded-xl border-2 border-brand-orange bg-orange-50/30 transition flex flex-col justify-between'
+            : 'model-card text-left p-2 rounded-xl border-2 border-slate-200 hover:border-slate-300 transition flex flex-col justify-between';
+        });
+        rebuildDormerGeometry();
+        updatePricingAndBadges();
+      };
+    });
+
+    document.querySelectorAll('.pos-btn').forEach((btn) => {
+      btn.onclick = () => {
+        state.position = btn.dataset.pos;
+        document.querySelectorAll('.pos-btn').forEach((b) => {
+          b.className = b === btn
+            ? 'pos-btn py-1.5 px-2.5 rounded-lg border-2 border-brand-orange bg-orange-50/30 text-left transition'
+            : 'pos-btn py-1.5 px-2.5 rounded-lg border-2 border-slate-200 text-left transition';
+        });
+        updatePricingAndBadges();
+      };
+    });
+
+    document.getElementById('roof-type').onchange = (e) => {
+      state.roofType = e.target.value;
+      rebuildDormerGeometry();
+    };
+    document.getElementById('roof-pitch').oninput = (e) => {
+      state.roofPitch = Number(e.target.value);
+      document.getElementById('pitch-label').textContent = `${state.roofPitch}°`;
+      rebuildDormerGeometry();
+    };
+
+    // Step 2 Bindings
+    document.getElementById('width-slider').oninput = (e) => {
+      state.widthCm = Number(e.target.value);
+      document.getElementById('width-label').textContent = `${state.widthCm} cm (${(state.widthCm / 100).toFixed(2)}m)`;
+      renderBayEditor();
+      rebuildDormerGeometry();
+      updatePricingAndBadges();
+    };
+    document.getElementById('height-slider').oninput = (e) => {
+      state.heightCm = Number(e.target.value);
+      document.getElementById('height-label').textContent = `${state.heightCm} cm (${(state.heightCm / 100).toFixed(2)}m)`;
+      rebuildDormerGeometry();
+      updatePricingAndBadges();
+    };
+
+    // Step 3 Bindings
+    document.querySelectorAll('.tier-btn').forEach((btn) => {
+      btn.onclick = () => {
+        state.tier = btn.dataset.tier;
+        document.querySelectorAll('.tier-btn').forEach((b) => {
+          b.className = b === btn
+            ? 'tier-btn text-left p-2.5 rounded-xl border-2 border-brand-orange bg-orange-50/30 transition'
+            : 'tier-btn text-left p-2.5 rounded-xl border-2 border-slate-200 hover:border-slate-300 transition';
+        });
+        rebuildDormerGeometry();
+        updatePricingAndBadges();
+      };
+    });
+
+    document.querySelectorAll('.cladding-style-btn').forEach((btn) => {
+      btn.onclick = () => {
+        state.claddingStyle = btn.dataset.claddingStyle;
+        document.querySelectorAll('.cladding-style-btn').forEach((b) => {
+          b.className = b === btn
+            ? 'cladding-style-btn text-left p-2.5 rounded-xl border-2 border-brand-orange bg-orange-50/30 transition'
+            : 'cladding-style-btn text-left p-2.5 rounded-xl border-2 border-slate-200 transition';
+        });
+        rebuildDormerGeometry();
+        updatePricingAndBadges();
+      };
+    });
+
+    document.querySelectorAll('[data-color-target]').forEach((group) => {
+      const targetKey = group.dataset.colorTarget;
+      group.querySelectorAll('.color-swatch').forEach((btn) => {
+        btn.onclick = () => {
+          group.querySelectorAll('.color-swatch').forEach((b) => b.classList.remove('swatch-active'));
+          btn.classList.add('swatch-active');
+          state[targetKey] = btn.dataset.hex;
+          if (targetKey === 'claddingColor') {
+            state.claddingName = btn.dataset.name;
+            document.getElementById('label-cladding-color').textContent = btn.dataset.name;
+          }
+          if (targetKey === 'frameColor') {
+            state.frameName = btn.dataset.name;
+            document.getElementById('label-frame-color').textContent = btn.dataset.name;
+          }
+          if (targetKey === 'sashColor') {
+            state.sashName = btn.dataset.name;
+            document.getElementById('label-sash-color').textContent = btn.dataset.name;
+          }
+          rebuildDormerGeometry();
+        };
+      });
+    });
+
+    // Step 4 Bindings
+    document.getElementById('opt-shutters').onchange = (e) => {
+      state.shutters = e.target.checked;
+      document.getElementById('shutter-slider-wrap').classList.toggle('hidden', !state.shutters);
+      rebuildDormerGeometry();
+      updatePricingAndBadges();
+    };
+    document.getElementById('shutter-slider').oninput = (e) => {
+      state.shutterOpenPct = Number(e.target.value);
+      rebuildDormerGeometry();
+    };
+    document.getElementById('opt-solar').onchange = (e) => {
+      state.solar = e.target.checked;
+      rebuildDormerGeometry();
+      updatePricingAndBadges();
+    };
+    document.getElementById('opt-grids').onchange = (e) => {
+      state.grids = e.target.checked;
+      rebuildDormerGeometry();
+      updatePricingAndBadges();
+    };
+    document.getElementById('opt-vents').onchange = (e) => {
+      state.vents = e.target.checked;
+      rebuildDormerGeometry();
+      updatePricingAndBadges();
+    };
+    document.getElementById('opt-leadtime').onchange = (e) => {
+      state.leadtime = e.target.value;
+      updatePricingAndBadges();
+    };
+    document.getElementById('opt-neighbor').onchange = (e) => {
+      state.neighborDiscount = e.target.checked;
+      updatePricingAndBadges();
+    };
+
+    // Camera Mode Buttons
+    document.querySelectorAll('.cam-btn').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('.cam-btn').forEach((b) => {
+          b.className = b === btn
+            ? 'cam-btn px-2.5 py-1 rounded-lg bg-brand-orange text-white text-[11px] font-bold whitespace-nowrap transition shadow-xs flex items-center gap-1.5'
+            : 'cam-btn px-2.5 py-1 rounded-lg text-brand-orange hover:bg-orange-50 text-[11px] font-semibold whitespace-nowrap transition flex items-center gap-1.5';
+        });
+        const mode = btn.dataset.cam;
+        if (mode === 'iso') {
+          camera.position.set(4.6, 2.35, 6.8);
+          controls.target.set(0, 0.85, 0);
+        } else if (mode === 'front') {
+          camera.position.set(0, 1.15, 7.4);
+          controls.target.set(0, 0.85, 0);
+        } else if (mode === 'side') {
+          camera.position.set(-7.0, 1.5, 0.6);
+          controls.target.set(0, 0.85, -0.2);
+        } else if (mode === 'interior') {
+          // Direct 1 interior view from straight back looking out through the dormer
+          const H = state.heightCm / 100;
+          const pitchRad = THREE.MathUtils.degToRad(state.roofPitch);
+          const D = H / Math.tan(pitchRad);
+          const zCam = Math.min(-2.1, 0.85 - D - 0.75);
+          camera.position.set(0, 0.98, zCam);
+          controls.target.set(0, 0.85, 1.2);
+        }
+        controls.update();
+        requestRender();
+      };
+    });
+
+    document.getElementById('btn-toggle-windows').onclick = () => {
+      state.windowsOpen = !state.windowsOpen;
+      document.getElementById('window-anim-label').textContent = state.windowsOpen ? 'Sluit' : 'Open';
+      requestRender();
+    };
+
+    document.getElementById('btn-toggle-dims').onclick = () => {
+      state.showDimensions = !state.showDimensions;
+      updateDimsButtonUI();
+      updateDimensionOverlay();
+      requestRender();
+    };
+
+    document.getElementById('btn-toggle-env').onclick = () => {
+      state.studioEvening = !state.studioEvening;
+      viewportWrapper.classList.toggle('evening-mode', state.studioEvening);
+      document.getElementById('env-mode-label').textContent = state.studioEvening ? 'Avond' : 'Studio';
+      if (state.studioEvening) {
+        keyLight.intensity = 0.55;
+        fillLight.intensity = 0.25;
+        atticSunbeam.intensity = 0.2;
+        atticGlowLight.intensity = 4.8;
+      } else {
+        keyLight.intensity = 2.45;
+        fillLight.intensity = 0.9;
+        atticSunbeam.intensity = 1.8;
+        atticGlowLight.intensity = 1.35;
+      }
+      requestRender();
+    };
+
+    // =========================================================================
+    // 12. SNAPSHOT CAPTURE WITH BAKED-IN BRAND WATERMARK & QUOTE SUBMISSION
+    // =========================================================================
+    function captureSnapshotPreview() {
+      camera.position.set(4.2, 2.15, 6.8);
+      controls.target.set(0, 0.85, 0);
+      controls.update();
+      renderer.render(scene, camera);
+
+      // Composite onto an offscreen canvas to permanently bake the architectural watermark
+      const expCanvas = document.createElement('canvas');
+      expCanvas.width = canvas.width;
+      expCanvas.height = canvas.height;
+      const ctx = expCanvas.getContext('2d');
+
+      ctx.drawImage(canvas, 0, 0);
+
+      // Watermark Plaque in bottom-left
+      const scale = expCanvas.width / 1200;
+      const pad = 24 * scale;
+      const cardW = 340 * scale;
+      const cardH = 72 * scale;
+      const bx = pad;
+      const by = expCanvas.height - cardH - pad;
+
+      ctx.fillStyle = 'rgba(11, 19, 36, 0.88)';
+      ctx.beginPath();
+      ctx.roundRect(bx, by, cardW, cardH, 12 * scale);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(234, 88, 12, 0.65)';
+      ctx.lineWidth = 2 * scale;
+      ctx.stroke();
+
+      const iconS = 42 * scale;
+      ctx.fillStyle = '#0B1324';
+      ctx.beginPath();
+      ctx.roundRect(bx + 14 * scale, by + (cardH - iconS) / 2, iconS, iconS, 8 * scale);
+      ctx.fill();
+
+      // Render official Dakkapel Fabriek logo icon
+      ctx.save();
+      ctx.translate(bx + 16 * scale, by + (cardH - iconS) / 2 + 5 * scale);
+      ctx.scale(0.062 * scale, 0.062 * scale);
+      ctx.fillStyle = '#EA580C';
+      DFL_ROOF_PATHS.forEach(d => ctx.fill(new Path2D(d), 'evenodd'));
+      ctx.fillStyle = '#8fd0f0';
+      DFL_PANE_PATHS.forEach(d => ctx.fill(new Path2D(d), 'evenodd'));
+      ctx.restore();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `bold ${17 * scale}px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillText('DAKKAPEL FABRIEK', bx + iconS + 26 * scale, by + cardH * 0.44);
+
+      ctx.fillStyle = '#EA580C';
+      ctx.font = `bold ${12 * scale}px "Inter", sans-serif`;
+      ctx.fillText('dakkapel-fabriek.nl • 085 0806 745', bx + iconS + 26 * scale, by + cardH * 0.74);
+
+      // Configuration summary stamp in bottom-right
+      const specLine = `${state.widthCm}cm × ${state.heightCm}cm • ${state.roofPitch}° Helling • ${state.claddingName}`;
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+      ctx.font = `600 ${12 * scale}px "Inter", sans-serif`;
+      ctx.textAlign = 'right';
+      ctx.fillText(`Officieel 3D Ontwerp | ${specLine}`, expCanvas.width - pad, expCanvas.height - pad);
+      ctx.textAlign = 'left';
+
+      const dataUrl = expCanvas.toDataURL('image/webp', 0.92);
+      document.getElementById('quote-snapshot-img').src = dataUrl;
+
+      const modelNames = {
+        standaard: 'Prefab Standaard Dakkapel',
+        kader: 'Kader Dakkapel',
+        monumentaal: 'Jaren 20 / Monumentale Dakkapel',
+        verlegde_nok: 'Verlegde Nok Dakkapel'
+      };
+      document.getElementById('summary-title').textContent =
+        `${modelNames[state.model]} (${(state.widthCm / 100).toFixed(2)}m × ${(state.heightCm / 100).toFixed(2)}m)`;
+      document.getElementById('summary-specs').textContent =
+        `${state.bayCount} vakken • ${state.claddingName} • ${state.tier === 'luxe' ? 'Triple Glas' : 'HR++ Glas'}`;
+      return dataUrl;
+    }
+
+    document.getElementById('quote-form').onsubmit = async (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const snapshotBase64 = captureSnapshotPreview();
+
+      const stateClone = { ...state };
+      const encodedState = btoa(encodeURIComponent(JSON.stringify(stateClone)));
+      const resumeUrl = `${window.location.origin}${window.location.pathname}?cfg=${encodedState}`;
+
+      const payload = {
+        customer: {
+          name: formData.get('name'),
+          phone: formData.get('phone'),
+          email: formData.get('email'),
+          postcode: formData.get('postcode'),
+          housenumber: formData.get('housenumber')
+        },
+        configuration: stateClone,
+        snapshot_webp_base64: snapshotBase64,
+        resume_url: resumeUrl,
+        submitted_at: new Date().toISOString()
+      };
+
+      const statusBox = document.getElementById('api-status-box');
+      const submitBtn = document.getElementById('submit-quote-btn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Offerte wordt verzonden...';
+
+      try {
+        const res = await fetch(WP_API_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('WP Endpoint offline');
+
+        statusBox.className = 'p-3 rounded-xl text-xs bg-emerald-50 border border-emerald-300 text-emerald-900';
+        statusBox.innerHTML = `<strong>Aanvraag succesvol verzonden.</strong> Controleer uw mailbox voor uw prijsopgave en 3D-ontwerp.`;
+        statusBox.classList.remove('hidden');
+      } catch (err) {
+        statusBox.className = 'p-3 rounded-xl text-xs bg-slate-100 border border-slate-300 text-slate-800 space-y-1';
+        statusBox.innerHTML = `
+          <div class="font-bold text-emerald-700">Studio 3D Snapshot & JSON Payload Gegenereerd</div>
+          <p class="text-[11px] text-slate-600">Klaar voor koppeling met <code>/wp-json/dakkapel-fabriek/v1/quote</code>.</p>
+          <a href="${resumeUrl}" class="inline-block text-[11px] font-bold text-brand-orange underline">Deelbare 3D-Configuratie Link</a>
+        `;
+        statusBox.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Offerte + 3D Ontwerp Aanvragen';
+      }
+    };
+
+    // Deep link restore (?cfg=...)
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('cfg')) {
+      try {
+        Object.assign(state, JSON.parse(decodeURIComponent(atob(urlParams.get('cfg')))));
+      } catch (e) {
+        console.warn('Invalid cfg param');
+      }
+    }
+
+    updateCameraFrustum();
+    renderBayEditor();
+    rebuildDormerGeometry();
+    updatePricingAndBadges();
+    updateDimsButtonUI();
+    updateDimensionOverlay();
+  </script>
+</body>
+</html>

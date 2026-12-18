@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hasib Raihan — CV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #FFFFFF;
+      --backdrop: #F4F4F0;
+      --ink: #1B2024;
+      --body: #3E4750;
+      --muted: #76808A;
+      --accent: #5C8214;
+      --rule: #EAEDE8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--backdrop);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Screen-only subtle toolbar */
+    .toolbar {
+      max-width: 210mm;
+      margin: 22px auto 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 2px;
+    }
+    .toolbar a, .toolbar button {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 9px 18px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .btn-ghost {
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 1px solid #DFE3DC;
+    }
+    .btn-ghost:hover { background: #EAECE6; }
+    .btn-solid {
+      background: var(--ink);
+      color: #FFFFFF;
+      border: 1px solid var(--ink);
+    }
+    .btn-solid:hover { background: var(--accent); border-color: var(--accent); }
+
+    /* Calm, spacious single A4 sheet — zero clutter, zero boxes */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      max-height: 297mm;
+      margin: 0 auto 36px;
+      background: var(--paper);
+      padding: 18mm 20mm 16mm;
+      box-shadow: 0 18px 50px rgba(27, 32, 36, 0.06);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .name {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 29px;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.02;
+      color: var(--ink);
+    }
+    .title {
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+    .contact {
+      text-align: right;
+      font-size: 10.6px;
+      line-height: 1.72;
+      color: var(--muted);
+    }
+    .contact a {
+      color: var(--body);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .contact a:hover { color: var(--accent); }
+
+    /* Airy 2-Column Editorial Layout */
+    .columns {
+      display: grid;
+      grid-template-columns: 52mm 1fr;
+      gap: 13mm;
+      margin-top: 20px;
+      flex: 1;
+    }
+
+    .section-label {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 10.2px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    /* Left Rail — Quiet, scannable, completely unboxed */
+    .rail {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      padding-right: 4px;
+    }
+
+    .stat-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .stat-list li {
+      font-size: 10.8px;
+      color: var(--body);
+      line-height: 1.45;
+    }
+    .stat-list strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .demo-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .demo-list a {
+      display: block;
+      text-decoration: none;
+      line-height: 1.38;
+    }
+    .demo-name {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .demo-note {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .skill-group {
+      margin-bottom: 10px;
+    }
+    .skill-group:last-child { margin-bottom: 0; }
+    .skill-cat {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .skill-items {
+      font-size: 10.2px;
+      line-height: 1.54;
+      color: var(--muted);
+    }
+
+    .edu-block {
+      margin-bottom: 9px;
+    }
+    .edu-block:last-child { margin-bottom: 0; }
+    .edu-deg {
+      font-size: 10.8px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .edu-meta {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    /* Main Column — Calm, breathable narrative */
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .profile-text {
+      font-size: 11.4px;
+      line-height: 1.66;
+      color: var(--body);
+    }
+    .profile-text strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .exp-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 17px;
+    }
+
+    .exp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .exp-role {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+    .exp-date {
+      font-size: 10.2px;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .exp-company {
+      font-size: 10.8px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 1px;
+    }
+
+    .exp-points {
+      list-style: none;
+      margin-top: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 5.5px;
+    }
+    .exp-points li {
+      position: relative;
+      padding-left: 13px;
+      font-size: 10.8px;
+      line-height: 1.56;
+      color: var(--body);
+    }
+    .exp-points li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #9DB566;
+    }
+    .exp-points strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .notable-block {
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+    }
+    .notable-text {
+      font-size: 10.6px;
+      line-height: 1.6;
+      color: var(--body);
+    }
+    .notable-text strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        background: #FFFFFF;
+        width: 210mm;
+        height: 297mm;
+      }
+      .toolbar { display: none !important; }
+      .page {
+        margin: 0;
+        box-shadow: none;
+        width: 210mm;
+        height: 297mm;
+        max-height: 297mm;
+      }
+      a { color: inherit; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a class="btn-ghost" href="./index.html">← Back to Portfolio</a>
+    <button class="btn-solid" onclick="window.print()">Download PDF</button>
+  </div>
+
+  <main class="page">
+    <header class="header">
+      <div>
+        <h1 class="name">Hasib Raihan</h1>
+        <div class="title">Interactive Web, 3D Configurator &amp; WordPress Engineer</div>
+      </div>
+      <div class="contact" style="white-space: nowrap;">
+        <div>
+          <a href="mailto:hasibraihan.du@gmail.com">hasibraihan.du@gmail.com</a> &nbsp;·&nbsp; +880-1572909920
+        </div>
+        <div>
+          <a href="https://haas-ib.github.io/">haas-ib.github.io</a> &nbsp;·&nbsp;
+          <a href="https://www.linkedin.com/in/haas-ib/">linkedin.com/in/haas-ib</a> &nbsp;·&nbsp;
+          <a href="https://github.com/haas-ib">github.com/haas-ib</a>
+        </div>
+        <div>Khulna, Bangladesh &nbsp;·&nbsp; Fluent English (EST / CET / PST)</div>
+      </div>
+    </header>
+
+    <div class="columns">
+      <!-- LEFT REFERENCE RAIL -->
+      <aside class="rail">
+        <section>
+          <h2 class="section-label">Track Record</h2>
+          <ul class="stat-list">
+            <li><strong>5+ years</strong> remote delivery</li>
+            <li><strong>250+ builds</strong> shipped globally</li>
+            <li><strong>5.0 / 5.0</strong> across 150+ reviews</li>
+            <li><strong>Up to 80%</strong> faster page loads</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="section-label">Selected Live Work</h2>
+          <ul class="demo-list">
+            <li>
+              <a href="https://dakkapel.brxify.com/">
+                <span class="demo-name">Dakkapel Fabriek ↗</span>
+                <span class="demo-note">Three.js 3D dormer quote studio</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://budget-dakkapel.brxify.com/v4/">
+                <span class="demo-name">Budget Dakkapellen ↗</span>
+                <span class="demo-note">7-chapter scroll-scrubbed showcase</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.mahaman.com/">
+                <span class="demo-name">Mahaman ↗</span>
+                <span class="demo-note">Luxury hospitality · Bricks &amp; GSAP</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://threadcraft.evalstack.tech/">
+                <span class="demo-name">ThreadCraft ↗</span>
+                <span class="demo-note">Live apparel &amp; DTF print studio</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://brxify.com/">
+                <span class="demo-name">Brxify &amp; One Click Start ↗</span>
+                <span class="demo-note">AST cloud converter &amp; WP.org plugin</span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="section-label">Core Stack</h2>
+          <div class="skill-group">
+            <div class="skill-cat">Interactive &amp; Motion</div>
+            <div class="skill-items">Three.js, WebGL, GSAP ScrollTrigger, Lenis, Live Pricing Engines, ES2024 JS, Modern CSS</div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-cat">WordPress Systems</div>
+            <div class="skill-items">Bricks Builder (BEM), WooCommerce B2B, Custom Plugins, PHP 8, ACF Pro, JetEngine</div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-cat">Speed &amp; Conversion</div>
+            <div class="skill-items">Core Web Vitals (95+), Asset Pruning, Technical SEO, Quote Funnels, AI/MCP Workflows</div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="section-label">Education</h2>
+          <div class="edu-block">
+            <div class="edu-deg">Bachelor of Social Science</div>
+            <div class="edu-meta">University of Dhaka · 2019 – 2023</div>
+          </div>
+          <div class="edu-block">
+            <div class="edu-deg">Web Design &amp; Development</div>
+            <div class="edu-meta">LEDP, Ministry of ICT · 2020</div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- MAIN NARRATIVE COLUMN -->
+      <div class="main">
+        <section>
+          <h2 class="section-label">Profile</h2>
+          <p class="profile-text">
+            Web engineer with 5+ years of remote experience and 250+ shipped websites. I focus on turning static brochure sites and low-converting quote forms into <strong>interactive 3D configurators, scroll-choreographed flagships, and high-speed Bricks / WordPress systems</strong>—using AI-accelerated engineering workflows to ship studio-level work in weeks rather than months.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="section-label">Experience</h2>
+          <div class="exp-stack">
+            <article>
+              <div class="exp-head">
+                <div class="exp-role">Independent Interactive Web &amp; 3D Engineer</div>
+                <div class="exp-date">2025 – Present</div>
+              </div>
+              <div class="exp-company">Haas Studio · Remote (EU / US / Global)</div>
+              <ul class="exp-points">
+                <li>Engineered <strong>Dakkapel Fabriek</strong>, a real-time Three.js 3D architectural dormer studio with trigonometric roof pitch, RAL cladding, live m² &amp; RC 6.3 readouts, and an instant 5-step quote flow.</li>
+                <li>Built <strong>Budget Dakkapellen</strong> (7-chapter scroll-scrubbed €4,450 conversion story) and <strong>ThreadCraft</strong> (interactive garment studio with automated Roland VersaWorks contour-cut print specs).</li>
+                <li>Architected <strong>Brxify</strong> (cloud Elementor-to-Bricks JSON schema converter with BEM global classes) and published <strong>One Click Start</strong> on WordPress.org for batch setup automation.</li>
+              </ul>
+            </article>
+
+            <article>
+              <div class="exp-head">
+                <div class="exp-role">WordPress &amp; Frontend Developer</div>
+                <div class="exp-date">Dec 2025 – 2026</div>
+              </div>
+              <div class="exp-company">BuddyDevs · Remote Agency</div>
+              <ul class="exp-points">
+                <li>Managed and delivered <strong>30+ agency WordPress projects</strong> across B2B and eCommerce accounts, consistently hitting strict client sprint deadlines.</li>
+                <li>Translated <strong>20+ Figma, PSD, and bespoke designs</strong> into fast, responsive Bricks and WordPress builds—including <strong>Mahaman</strong>, an Aman/Setai-lineage luxury resort flagship built with GSAP ScrollTrigger.</li>
+              </ul>
+            </article>
+
+            <article>
+              <div class="exp-head">
+                <div class="exp-role">WordPress Developer</div>
+                <div class="exp-date">Jan 2025 – May 2025</div>
+              </div>
+              <div class="exp-company">Elite IT Solution · Full-Time Remote</div>
+              <ul class="exp-points">
+                <li>Shipped commercial WordPress websites across service verticals while strengthening technical SEO schema, security posture, and mobile Core Web Vitals.</li>
+              </ul>
+            </article>
+
+            <article>
+              <div class="exp-head">
+                <div class="exp-role">Freelance WordPress &amp; Performance Specialist</div>
+                <div class="exp-date">Jan 2020 – Present</div>
+              </div>
+              <div class="exp-company">Direct Clients, SEOClerks (Level 3) &amp; Fiverr · Remote</div>
+              <ul class="exp-points">
+                <li>Completed <strong>150+ verified deliveries</strong> with a 5.0/5.0 client rating across the US, Europe, Australia, and Asia, cutting page load times by <strong>up to 80%</strong> through asset pruning and clean DOM structure.</li>
+                <li>Delivered <strong>Goldwynn Bahamas</strong> (sub-2s LCP, zero CLS luxury real estate) and <strong>Sogoo Telecom</strong> (WooCommerce B2B hardware catalog &amp; RFQ funnel serving 60+ countries at 1.2s load).</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="notable-block">
+          <p class="notable-text">
+            <strong>Availability:</strong> Open to fixed-scope 3D configurator &amp; flagship web sprints (14–21 days), white-label boutique agency partnerships, and selective senior interactive frontend / WordPress engineering roles.
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

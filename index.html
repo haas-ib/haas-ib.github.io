@@ -1,35 +1,391 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hasib Raihan (haas_ib) — WordPress, Bricks &amp; Interactive Web Architect</title>
-    <meta
-      name="description"
-      content="WordPress developer with 5+ years and 250+ sites shipped. Hasib Raihan (haas_ib) turns Figma, PSD and custom concepts into high-velocity Bricks, Elementor and interactive web builds, and makes Brxify and One Click Start."
-    />
-    <meta property="og:title" content="Hasib Raihan (haas_ib) — WordPress, Bricks &amp; Interactive Web Architect" />
-    <meta
-      property="og:description"
-      content="250+ builds shipped. White-label Figma-to-Bricks, Elementor Pro, WooCommerce, and interactive WebGL/scroll experiences."
-    />
-    <meta property="og:type" content="website" />
-    <link rel="icon" type="image/webp" href="./assets/site/portrait.webp" />
-    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <script type="module" crossorigin src="./assets/index-BxUbSOvu.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Bxh1pJcu.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hasib Raihan — Interactive 3D Configurators &amp; Flagship Web</title>
+  <meta
+    name="description"
+    content="Hasib Raihan builds interactive Three.js 3D product configurators, scroll-driven flagships, and high-speed Bricks / WordPress sites that pre-sell high-ticket buyers. 5+ years, 250+ builds."
+  />
+  <link rel="icon" type="image/webp" href="./assets/site/portrait.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Floating Cursor Preview (Archive Index) -->
+  <div class="hover-preview" id="hoverPreview" aria-hidden="true">
+    <img id="hoverPreviewImg" src="./assets/projects/goldwynn-hero.webp" alt="" />
+  </div>
+
+  <!-- Minimal Top Signature Bar -->
+  <header class="topbar" id="top">
+    <div class="topbar-inner">
+      <a href="#top" class="wordmark">
+        <span class="wordmark-dot" aria-hidden="true"></span>
+        <span>Hasib Raihan</span>
+      </a>
+      <div class="topbar-actions">
+        <a href="./cv.html" class="text-link">1-Page CV</a>
+        <a href="https://www.linkedin.com/in/haas-ib/" target="_blank" rel="noopener" class="text-link">LinkedIn</a>
+        <a href="#contact" class="btn btn-dark btn-sm">Free 48h Teardown</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================================================================
+         01 / SCULPTURAL HERO
+         ================================================================== -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-eyebrow">
+          <strong>Interactive Web &amp; 3D Engineer</strong>
+          <span>·</span>
+          <span>5+ years · 250+ builds shipped</span>
+        </div>
+
+        <h1 class="hero-display">
+          Static quote forms lose buyers.
+          <span class="hl">Interactive 3D</span> closes them.
+        </h1>
+
+        <div class="hero-subgrid">
+          <p class="hero-pitch">
+            I turn dead contact pages into <strong>live 3D configurators</strong> and
+            <strong>scroll-driven flagship sites</strong> that pre-qualify high-ticket buyers—shipped in
+            <strong>14–21 days</strong> instead of three-month agency cycles.
+          </p>
+
+          <div class="hero-right">
+            <div class="hero-btns">
+              <a href="#contact" class="btn btn-dark">Get a Free 48h Quote Teardown</a>
+              <a href="./cv.html" class="btn btn-soft">View 1-Page CV</a>
+            </div>
+            <div class="hero-proof">
+              <span>5.0★ across 150+ deliveries</span>
+              <span>EST / CET / PST overlap</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         02 / INTERACTIVE CINEMA STAGE (CLONED PRODUCTION 3D CONFIGURATOR)
+         ================================================================== -->
+    <section class="stage-section" id="stage" aria-label="Interactive Project Stage">
+      <div class="wrap">
+        <div class="stage-top">
+          <div class="stage-tabs" role="tablist" aria-label="Select flagship demo">
+            <button type="button" class="stage-tab is-active" data-stage="dakkapel">Dakkapel 3D Studio</button>
+            <button type="button" class="stage-tab" data-stage="budget">Budget Dakkapellen</button>
+            <button type="button" class="stage-tab" data-stage="mahaman">Mahaman Estates</button>
+            <button type="button" class="stage-tab" data-stage="threadcraft">ThreadCraft Studio</button>
+          </div>
+          <span class="stage-caption-inline">Test the live production configurator directly below</span>
+        </div>
+
+        <div class="stage-frame" id="stageFrame">
+          <div class="stage-poster">
+            <img id="stagePosterImg" src="./assets/projects/dakkapel-hero.webp" alt="Dakkapel Fabriek 3D Studio Configurator" />
+          </div>
+
+          <div class="stage-overlay">
+            <div>
+              <h2 class="stage-overlay-title" id="stageTitle">Dakkapel Fabriek — Real-Time 3D Quote Studio</h2>
+              <p class="stage-overlay-desc" id="stageDesc">
+                Homeowners adjust dormer width, roof pitch, RAL cladding, and options live while m² telemetry and 5-step pricing update in real time.
+              </p>
+            </div>
+            <div class="stage-overlay-btns">
+              <button type="button" class="btn btn-lime" id="stageLaunchBtn">Interact Live in 3D</button>
+              <a href="https://dakkapel.brxify.com/" target="_blank" rel="noopener" class="btn btn-dark-outline" id="stageExternalBtn">Open Fullscreen ↗</a>
+            </div>
+          </div>
+
+          <!-- Real Production Three.js Configurator Mounted On Demand -->
+          <div class="stage-live-layer">
+            <div class="stage-exit-bar">
+              <span id="stageExitTitle">Dakkapel Fabriek — Live 3D</span>
+              <button type="button" class="stage-exit-btn" id="stageExitBtn">Close Preview</button>
+            </div>
+            <iframe id="stageIframe" title="Live Interactive Production Build" allow="fullscreen"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         03 / ASYMMETRIC EDITORIAL LOOKBOOK (SELECTED WORK)
+         ================================================================== -->
+    <section class="gallery-section" id="work">
+      <div class="wrap">
+        <div class="section-intro reveal">
+          <div>
+            <div class="section-kicker">Selected Work</div>
+            <h2 class="section-h2">Built to be touched, remembered, and bought from.</h2>
+          </div>
+          <p class="section-sub">
+            Four recent flagships engineered around a single goal: turning passive browsing into high-intent inquiries.
+          </p>
+        </div>
+
+        <!-- Spread Pair 1 -->
+        <div class="spread-pair reveal">
+          <a href="https://dakkapel.brxify.com/" target="_blank" rel="noopener" class="spread-item">
+            <div class="spread-media">
+              <img src="./assets/projects/dakkapel-hero.webp" alt="Dakkapel Fabriek 3D Dormer Studio" loading="lazy" />
+            </div>
+            <div class="spread-meta">
+              <div>
+                <h3 class="spread-title">Dakkapel Fabriek</h3>
+                <p class="spread-line">Real-time Three.js architectural dormer studio with trigonometric roof angles, live m² insulation readouts, and an instant 5-step quote engine.</p>
+              </div>
+              <span class="spread-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+
+          <a href="https://budget-dakkapel.brxify.com/v4/" target="_blank" rel="noopener" class="spread-item tall offset-down">
+            <div class="spread-media">
+              <img src="./assets/projects/budget-dakkapel-hero.webp" alt="Budget Dakkapellen 7-Chapter Showcase" loading="lazy" />
+            </div>
+            <div class="spread-meta">
+              <div>
+                <h3 class="spread-title">Budget Dakkapellen</h3>
+                <p class="spread-line">Turned a standardized €4,450 prefab dormer into a 7-chapter scroll-scrubbed story with live RAL finish switching.</p>
+              </div>
+              <span class="spread-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Spread Pair 2 (Flipped Rhythm) -->
+        <div class="spread-pair is-flipped reveal">
+          <a href="https://www.mahaman.com/" target="_blank" rel="noopener" class="spread-item tall offset-down">
+            <div class="spread-media">
+              <img src="./assets/projects/mahaman-hero.webp" alt="Mahaman Luxury Resorts and Private Estates" loading="lazy" />
+            </div>
+            <div class="spread-meta">
+              <div>
+                <h3 class="spread-title">Mahaman Estates</h3>
+                <p class="spread-line">Quiet-luxury hospitality flagship honoring Aman &amp; Setai lineage—built cleanly in Bricks Builder and GSAP ScrollTrigger.</p>
+              </div>
+              <span class="spread-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+
+          <a href="https://threadcraft.evalstack.tech/" target="_blank" rel="noopener" class="spread-item">
+            <div class="spread-media">
+              <img src="./assets/projects/threadcraft-hero.webp" alt="ThreadCraft Apparel and Print Studio" loading="lazy" />
+            </div>
+            <div class="spread-meta">
+              <div>
+                <h3 class="spread-title">ThreadCraft</h3>
+                <p class="spread-line">Live apparel &amp; DTF transfer customizer with real-time artwork scaling, bulk tier pricing, and automated Roland VersaWorks production specs.</p>
+              </div>
+              <span class="spread-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Minimal Archive Index (Hover glides live visual preview) -->
+        <div class="archive-block reveal">
+          <div class="archive-head">
+            <h3>Systems R&amp;D &amp; Production Archive</h3>
+            <span>Hover any row to preview</span>
+          </div>
+
+          <div class="index-list">
+            <a href="https://brxify.com/" target="_blank" rel="noopener" class="index-row" data-preview="./assets/projects/brxify-step.webp">
+              <span class="index-name">Brxify Cloud Compiler</span>
+              <span class="index-role">Reverse-engineered Elementor → Bricks JSON schema converter · 99–100% fidelity in 17ms</span>
+              <span class="index-go">Inspect ↗</span>
+            </a>
+
+            <a href="https://wordpress.org/plugins/one-click-start/" target="_blank" rel="noopener" class="index-row" data-preview="./assets/projects/one-click-start-hero.png">
+              <span class="index-name">One Click Start</span>
+              <span class="index-role">Published WordPress.org plugin automating clean setup &amp; batch JSON recipes</span>
+              <span class="index-go">WordPress.org ↗</span>
+            </a>
+
+            <a href="https://goldwynnbahamas.com/" target="_blank" rel="noopener" class="index-row" data-preview="./assets/projects/goldwynn-hero.webp">
+              <span class="index-name">Goldwynn Bahamas</span>
+              <span class="index-role">Oceanfront private residences · Sub-2s LCP, zero layout shift</span>
+              <span class="index-go">Visit ↗</span>
+            </a>
+
+            <a href="https://sogootele.com/" target="_blank" rel="noopener" class="index-row" data-preview="./assets/projects/sogoo-hero.webp">
+              <span class="index-name">Sogoo Telecom</span>
+              <span class="index-role">WooCommerce B2B hardware &amp; RFQ catalog serving 60+ countries at 1.2s load</span>
+              <span class="index-go">Visit ↗</span>
+            </a>
+
+            <a href="https://encompasssoccer.com/" target="_blank" rel="noopener" class="index-row" data-preview="./assets/projects/encompass-hero.webp">
+              <span class="index-name">Encompass Soccer</span>
+              <span class="index-role">Youth academy registration &amp; dynamic custom-field scheduling</span>
+              <span class="index-go">Visit ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         04 / STICKY EDITORIAL SPLIT — APPROACH & ENGAGEMENTS
+         ================================================================== -->
+    <section class="split-section" id="approach">
+      <div class="wrap sticky-grid">
+        <div class="sticky-left reveal">
+          <div class="section-kicker">Pricing &amp; Value</div>
+          <h2 class="section-h2">Not cheap. Built to pay for itself.</h2>
+          <p class="sticky-note">
+            AI made basic brochure pages cheap—it didn't solve accurate 3D pricing logic, smooth mobile WebGL, structured CRM lead payloads, or 95+ Core Web Vitals. I use AI to cut studio lag, so you get agency-grade engineering in weeks instead of paying $20k+ and waiting three months.
+          </p>
+          <p class="sticky-proof">
+            <strong>Own every line of code:</strong> Zero monthly configurator SaaS fees, zero template bloat, and backed by 250+ builds, an official WordPress.org plugin, and the Brxify schema engine.
+          </p>
+        </div>
+
+        <div class="offer-stream reveal">
+          <article class="offer-row">
+            <div class="offer-idx">01</div>
+            <div>
+              <div class="offer-top">
+                <h3 class="offer-heading">5-Day 3D Prototype Sprint</h3>
+                <div class="offer-price-wrap">
+                  <span class="offer-price">$950</span>
+                  <span class="offer-anchor">100% credited if we build</span>
+                </div>
+              </div>
+              <p class="offer-sub">
+                Remove all guesswork before committing to full production. You get a working interactive prototype of your flagship product to test with your own sales team and customers.
+              </p>
+              <ul class="offer-list">
+                <li>Clickable 3D model with 2–3 core dimension or material controls</li>
+                <li>Live quote-logic &amp; CRM lead-capture architecture blueprint</li>
+                <li>Recorded walkthrough you can share internally before signing off</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="offer-row">
+            <div class="offer-idx">02</div>
+            <div>
+              <div class="offer-top">
+                <h3 class="offer-heading">3D Quote Studio or Flagship Site</h3>
+                <div class="offer-price-wrap">
+                  <span class="offer-price">From $3,500</span>
+                  <span class="offer-anchor">14–21 days · vs. $20k+ studio quotes</span>
+                </div>
+              </div>
+              <p class="offer-sub">
+                For €5k–€30k+ products, closing just one extra qualified buyer covers the build. Engineered end-to-end so pricing never breaks and leads arrive ready to close.
+              </p>
+              <ul class="offer-list">
+                <li>Production Three.js configurator or GSAP scroll-driven flagship</li>
+                <li>Validated live pricing engine sending full spec payloads to CRM/email</li>
+                <li>1:1 Figma-to-Bricks/WordPress, Green PageSpeed &amp; WCAG accessibility</li>
+                <li>Full code ownership (zero recurring SaaS fees) + 30-day launch care</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="offer-row">
+            <div class="offer-idx">03</div>
+            <div>
+              <div class="offer-top">
+                <h3 class="offer-heading">White-Label Agency &amp; Senior Partner</h3>
+                <div class="offer-price-wrap">
+                  <span class="offer-price">From $2,500 / mo</span>
+                  <span class="offer-anchor">Dedicated capacity · cancel anytime</span>
+                </div>
+              </div>
+              <p class="offer-sub">
+                Senior Bricks, GSAP, Three.js &amp; Core Web Vitals firepower your agency can bill out at $6k–$12k+ per client—without a $120k full-time hire or training overhead.
+              </p>
+              <ul class="offer-list">
+                <li>White-label Slack/Linear comms in EST, CET, or PST overlap</li>
+                <li>Complex Figma-to-WordPress builds, 3D demos &amp; speed rescues</li>
+                <li>Clean, maintainable BEM code handed off ready for your team</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         05 / QUIET VERIFIED QUOTE & CLOSING TEARDOWN CTA
+         ================================================================== -->
+    <section class="quote-band">
+      <div class="wrap quote-inner reveal">
+        <div class="section-kicker">Verified 5.0 / 5.0 Across 150+ Client Reviews</div>
+        <p class="quote-text" id="quoteText">
+          “A hidden gem. A WordPress expert with clear communication, transparent process, and always willing to help. Very happy to have worked with him.”
+        </p>
+        <div class="quote-bar">
+          <div class="quote-author" id="quoteAuthor">
+            <strong>Verified Client</strong> &nbsp;·&nbsp; Greece · 5.0 / 5.0
+          </div>
+          <div class="quote-nav">
+            <button type="button" class="quote-btn" id="quotePrev" aria-label="Previous review">←</button>
+            <button type="button" class="quote-btn" id="quoteNext" aria-label="Next review">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" id="contact">
+      <div class="wrap">
+        <div class="closing-card reveal">
+          <div class="closing-kicker">Zero-Risk First Step</div>
+          <h2 class="closing-h2">Send me your quote page.</h2>
+          <p class="closing-desc">
+            Within 48 hours, I'll send back a free 3-minute breakdown showing where high-ticket buyers drop off—and how an interactive 3D or scroll experience fixes it. No pitch deck. Keep the blueprint either way.
+          </p>
+
+          <div class="closing-actions">
+            <a
+              href="mailto:hasibraihan.du@gmail.com?subject=48h%20Quote-Page%20Teardown%20Request&body=Hi%20Hasib%2C%0A%0AHere%27s%20our%20current%20page%3A%20%0AWhat%20we%20sell%3A%20"
+              class="btn btn-lime"
+            >
+              Email hasibraihan.du@gmail.com →
+            </a>
+            <button type="button" class="btn btn-dark-outline" id="copyEmailBtn">Copy Email</button>
+            <a href="./cv.html" class="btn btn-dark-outline">Read 1-Page CV</a>
+            <span class="copy-msg" id="copyMsg" aria-live="polite"></span>
+          </div>
+
+          <footer class="closing-footer">
+            <span>© 2026 Hasib Raihan · Khulna (GMT+6) · Working worldwide</span>
+            <nav class="footer-nav" aria-label="Social & Profile Links">
+              <a href="https://www.linkedin.com/in/haas-ib/" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="https://github.com/haas-ib" target="_blank" rel="noopener">GitHub</a>
+              <a href="https://profiles.wordpress.org/haaas/" target="_blank" rel="noopener">WordPress.org</a>
+              <a href="https://brxify.com/" target="_blank" rel="noopener">Brxify</a>
+              <a href="tel:+8801572909920">+880-1572909920</a>
+            </nav>
+          </footer>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Glass Chapter Dock -->
+  <nav class="floating-dock" aria-label="Page chapters">
+    <a href="#stage" class="dock-link is-active" data-section="stage">Live 3D</a>
+    <a href="#work" class="dock-link" data-section="work">Work</a>
+    <a href="#approach" class="dock-link" data-section="approach">Approach</a>
+    <a href="./cv.html" class="dock-link">CV</a>
+    <a href="#contact" class="dock-link is-cta" data-section="contact">Free Teardown</a>
+  </nav>
+
+  <script src="./app.js"></script>
+</body>
 </html>

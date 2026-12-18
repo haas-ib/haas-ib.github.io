@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1584, initial-scale=1.0" />
+  <title>Hasib Raihan — LinkedIn Cover Banner (1584×396)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1584px;
+      height: 396px;
+      overflow: hidden;
+      background: #F6F9EE;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+
+    .canvas {
+      position: relative;
+      width: 1584px;
+      height: 396px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 68% 95% at 80% 42%, #FFFFFF 0%, rgba(255,255,255,0.65) 42%, rgba(244,248,233,0) 75%),
+        radial-gradient(ellipse 55% 90% at 15% 20%, #F7FAEE 0%, #F1F6E4 100%);
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      color: #152230;
+    }
+
+    /* Subtle topographic contour lines */
+    .topo-bg {
+      position: absolute;
+      inset: 0;
+      width: 1584px;
+      height: 396px;
+      pointer-events: none;
+    }
+
+    /* Oversized architectural ribbon/prism mark (replaces portrait cleanly, mirrors reference geometry) */
+    .geo-mark-center {
+      position: absolute;
+      left: 368px;
+      top: -54px;
+      width: 450px;
+      height: 450px;
+      pointer-events: none;
+    }
+
+    .geo-mark-corner-br {
+      position: absolute;
+      right: -68px;
+      bottom: -95px;
+      width: 280px;
+      height: 280px;
+      pointer-events: none;
+      opacity: 0.24;
+    }
+
+    .geo-accent-bl {
+      position: absolute;
+      left: -18px;
+      bottom: -24px;
+      width: 82px;
+      height: 82px;
+      pointer-events: none;
+    }
+
+    /* Top-left micro CTA */
+    .top-left-tag {
+      position: absolute;
+      top: 38px;
+      left: 62px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      z-index: 4;
+    }
+    .tag-square {
+      width: 11px;
+      height: 11px;
+      background: #84B218;
+      border-radius: 1.5px;
+    }
+    .tag-label {
+      font-family: 'Archivo', sans-serif;
+      font-size: 16.5px;
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      color: #162332;
+      text-transform: uppercase;
+    }
+
+    /* Year stamp (placed safely to the right of LinkedIn circular avatar safe zone) */
+    .year-stamp {
+      position: absolute;
+      left: 258px;
+      bottom: 108px;
+      font-family: 'Archivo', sans-serif;
+      font-size: 25px;
+      font-weight: 400;
+      letter-spacing: -0.045em;
+      color: #1B2938;
+      opacity: 0.9;
+      z-index: 4;
+    }
+
+    /* Architectural micro-telemetry near center prism (nod to 3D configurators) */
+    .wireframe-card {
+      position: absolute;
+      left: 382px;
+      top: 52px;
+      width: 392px;
+      height: 292px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Right-half editorial typography lockup */
+    .headline-block {
+      position: absolute;
+      right: 68px;
+      top: 86px;
+      width: 682px;
+      z-index: 5;
+    }
+
+    .line-row {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .display-line {
+      font-family: 'Archivo', 'Plus Jakarta Sans', sans-serif;
+      font-size: 74px;
+      font-weight: 600;
+      line-height: 0.96;
+      letter-spacing: -0.048em;
+      color: #142232;
+      white-space: nowrap;
+    }
+
+    .display-line .accent {
+      color: #7FA916;
+      font-weight: 600;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px 5px 12px;
+      border-radius: 999px;
+      background: #E7F0CE;
+      border: 1px solid rgba(127, 169, 22, 0.28);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: #162332;
+      transform: translateY(-7px);
+      white-space: nowrap;
+    }
+
+    .pill-icon {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #162332;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .row-2 {
+      margin-top: 4px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      gap: 22px;
+    }
+
+    .dot-matrix {
+      display: grid;
+      grid-template-columns: repeat(2, 4.5px);
+      gap: 5.5px;
+      margin-bottom: 10px;
+      opacity: 0.85;
+    }
+    .dot-matrix span {
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      background: #1A2838;
+      display: block;
+    }
+
+    .sub-roles {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #1A2837;
+    }
+    .sub-roles .sep {
+      color: #84B218;
+      font-size: 14px;
+    }
+
+    .bottom-domain {
+      margin-top: 15px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: #53616E;
+      text-transform: uppercase;
+    }
+    .bottom-domain .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #7FA916;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <!-- Subtle organic contour topography background -->
+    <svg class="topo-bg" viewBox="0 0 1584 396" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-40 320 C 120 260, 210 385, 390 315 C 540 258, 660 360, 820 290 C 980 220, 1180 340, 1620 245" stroke="#85B21A" stroke-opacity="0.08" stroke-width="1.4" />
+      <path d="M-60 230 C 140 160, 280 290, 470 215 C 650 144, 790 250, 960 175 C 1150 92, 1340 205, 1640 120" stroke="#85B21A" stroke-opacity="0.065" stroke-width="1.2" />
+      <path d="M-20 120 C 190 60, 310 175, 515 95 C 720 15, 860 125, 1080 55 C 1270 -5, 1420 90, 1640 28" stroke="#85B21A" stroke-opacity="0.055" stroke-width="1.1" />
+      <path d="M80 410 C 260 330, 390 420, 580 355 C 770 290, 920 390, 1140 325 C 1340 265, 1480 355, 1630 310" stroke="#152230" stroke-opacity="0.04" stroke-width="1" />
+    </svg>
+
+    <!-- Bottom-left tiny organic corner cut like reference -->
+    <svg class="geo-accent-bl" viewBox="0 0 100 100" fill="none">
+      <path d="M0 100 L0 12 C48 26 78 58 88 100 Z" fill="#82AF18" />
+    </svg>
+
+    <!-- Oversized architectural olive ribbon + clean 3D isometric wireframe blueprint (NO person photo) -->
+    <svg class="geo-mark-center" viewBox="0 0 460 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Bold organic olive sweep echoing reference composition -->
+      <path d="M108 -18 C 56 76, 86 204, 178 262 C 254 310, 352 292, 412 222" stroke="#89B61E" stroke-width="26" stroke-linecap="round" opacity="0.92" />
+      <path d="M174 352 C 232 394, 326 390, 386 334" stroke="#9AC434" stroke-width="22" stroke-linecap="round" opacity="0.62" />
+      <path d="M214 38 C 288 30, 358 76, 378 148" stroke="#A6CD44" stroke-width="18" stroke-linecap="round" opacity="0.45" />
+    </svg>
+
+    <!-- Precision 3D architectural isometric cube/dormer wireframe overlay -->
+    <svg class="wireframe-card" viewBox="0 0 392 292" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Soft frosted geometric card plinth -->
+      <polygon points="196,42 332,110 196,178 60,110" fill="#FFFFFF" fill-opacity="0.78" stroke="#162332" stroke-opacity="0.16" stroke-width="1.2" />
+      <polygon points="60,110 196,178 196,246 60,178" fill="#F2F6E7" fill-opacity="0.88" stroke="#162332" stroke-opacity="0.18" stroke-width="1.2" />
+      <polygon points="332,110 196,178 196,246 332,178" fill="#E8F0D2" fill-opacity="0.72" stroke="#162332" stroke-opacity="0.18" stroke-width="1.2" />
+
+      <!-- Inner architectural pavilion / dormer volumetric wireframe -->
+      <polygon points="196,72 282,115 196,158 110,115" fill="#84B218" fill-opacity="0.16" stroke="#7FA916" stroke-width="1.6" />
+      <line x1="196" y1="72" x2="196" y2="158" stroke="#7FA916" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="3 3" />
+      <line x1="110" y1="115" x2="282" y2="115" stroke="#7FA916" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="3 3" />
+
+      <!-- Floating elevated glass plane -->
+      <polygon points="196,18 292,66 196,114 100,66" fill="#FFFFFF" fill-opacity="0.62" stroke="#152230" stroke-opacity="0.32" stroke-width="1.25" />
+      <!-- Vertical structural projection guides -->
+      <line x1="100" y1="66" x2="100" y2="115" stroke="#152230" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="2.5 3" />
+      <line x1="292" y1="66" x2="292" y2="115" stroke="#152230" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="2.5 3" />
+      <line x1="196" y1="114" x2="196" y2="178" stroke="#152230" stroke-opacity="0.28" stroke-width="1" />
+
+      <!-- Crisp calibration nodes -->
+      <circle cx="196" cy="18" r="3.5" fill="#84B218" />
+      <circle cx="292" cy="66" r="3" fill="#152230" />
+      <circle cx="100" cy="66" r="3" fill="#152230" />
+      <circle cx="196" cy="178" r="3.5" fill="#84B218" />
+
+      <!-- Minimal blueprint telemetry callout -->
+      <g font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#3B4A58" letter-spacing="0.06em">
+        <line x1="296" y1="66" x2="324" y2="48" stroke="#152230" stroke-opacity="0.32" stroke-width="1" />
+        <rect x="324" y="36" width="56" height="22" rx="5" fill="#FFFFFF" fill-opacity="0.94" stroke="#152230" stroke-opacity="0.14" />
+        <text x="352" y="50.5" text-anchor="middle" font-weight="500" fill="#152230">3D UI</text>
+
+        <line x1="60" y1="178" x2="34" y2="196" stroke="#152230" stroke-opacity="0.28" stroke-width="1" />
+        <rect x="2" y="196" width="90" height="22" rx="5" fill="#FFFFFF" fill-opacity="0.94" stroke="#152230" stroke-opacity="0.14" />
+        <text x="47" y="210.5" text-anchor="middle" font-weight="500" fill="#5D7D10">LIVE QUOTE</text>
+      </g>
+    </svg>
+
+    <!-- Subtle bottom-right cropped geometric echo -->
+    <svg class="geo-mark-corner-br" viewBox="0 0 260 260" fill="none">
+      <path d="M52 240 C 30 140, 88 52, 188 42" stroke="#85B21A" stroke-width="24" stroke-linecap="round" />
+      <path d="M126 248 C 118 176, 162 114, 232 108" stroke="#85B21A" stroke-width="18" stroke-linecap="round" />
+    </svg>
+
+    <!-- Top-left editorial micro-label -->
+    <div class="top-left-tag">
+      <span class="tag-square"></span>
+      <div class="tag-label">START A<br/>CONVERSATION</div>
+    </div>
+
+    <!-- Year stamp -->
+    <div class="year-stamp">/2026</div>
+
+    <!-- Right-side primary editorial lockup -->
+    <div class="headline-block">
+      <div class="line-row">
+        <div class="display-line">Interactive Web</div>
+        <div class="pill-badge">
+          <span>3D + AI speed</span>
+          <span class="pill-icon">
+            <svg width="8" height="8" viewBox="0 0 10 10" fill="none">
+              <path d="M5 1V9M1 5H9" stroke="#E7F0CE" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="display-line">Built To <span class="accent">Convert</span></div>
+        <div class="dot-matrix" aria-hidden="true">
+          <span></span><span></span>
+          <span></span><span></span>
+          <span></span><span></span>
+        </div>
+      </div>
+
+      <div class="sub-roles">
+        <svg width="16" height="18" viewBox="0 0 16 18" fill="none">
+          <path d="M2 1.5L14.5 9L2 16.5V1.5Z" fill="#84B218"/>
+        </svg>
+        <span>3D Quote Configurators</span>
+        <span class="sep">•</span>
+        <span>Flagship Web Systems</span>
+        <span class="sep">•</span>
+        <span>250+ Shipped</span>
+      </div>
+
+      <div class="bottom-domain">
+        <span class="live-dot"></span>
+        <span>haas-ib.github.io</span>
+        <span>/</span>
+        <span>Three.js · Bricks · GSAP · Conversion Engineering</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
