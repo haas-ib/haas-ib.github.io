@@ -16,6 +16,22 @@
       externalUrl: 'https://dakkapel.brxify.com/',
       canEmbed: true
     },
+    modform: {
+      title: 'MODFORM Studio — 3D Container Home & Commercial CPQ',
+      desc: 'Configure 10ft–40ft container homes, offices, cafés & workshops with live wall cutouts, roof cutaway, solar/deck rules, USD/EUR/GBP pricing, and instant CAD spec sheets.',
+      poster: './assets/projects/container-studio-hero.webp',
+      liveSrc: './demos/container-studio.html',
+      externalUrl: 'https://container.brxify.com/',
+      canEmbed: true
+    },
+    axial: {
+      title: 'AXIAL Studio — 3D Floating Mono-Stringer Staircase CPQ',
+      desc: 'Real-time US IRC & UK Part K building-code solver across Straight, L-Turn & U-Turn flights with sawtooth steel spines, oak/walnut treads, frameless glass & 2700K under-tread LEDs.',
+      poster: './assets/projects/staircase-studio-hero.webp',
+      liveSrc: './demos/staircase-studio.html',
+      externalUrl: 'https://staircase.brxify.com/',
+      canEmbed: true
+    },
     budget: {
       title: 'Budget Dakkapellen — 7-Chapter Scroll Narrative',
       desc: 'A standardized €4,450 one-day dormer turned into a quiet, scroll-scrubbed editorial story with live RAL material switches.',
@@ -23,14 +39,6 @@
       liveSrc: 'https://budget-dakkapel.brxify.com/v4/',
       externalUrl: 'https://budget-dakkapel.brxify.com/v4/',
       canEmbed: true
-    },
-    mahaman: {
-      title: 'Mahaman — Ultra-Luxury Estates & Hospitality',
-      desc: 'Quiet-luxury resort storytelling built in Bricks Builder with pinned GSAP ScrollTrigger chapters and fluid inertia.',
-      poster: './assets/projects/mahaman-hero.webp',
-      liveSrc: '',
-      externalUrl: 'https://www.mahaman.com/',
-      canEmbed: false
     },
     threadcraft: {
       title: 'ThreadCraft — Live Garment & Print Production Studio',
@@ -77,7 +85,7 @@
 
     if (stageLaunchBtn) {
       stageLaunchBtn.style.display = item.canEmbed ? 'inline-flex' : 'none';
-      stageLaunchBtn.textContent = key === 'dakkapel'
+      stageLaunchBtn.textContent = (key === 'dakkapel' || key === 'modform' || key === 'axial')
         ? 'Interact Live in 3D'
         : 'Interact Live Here';
     }
